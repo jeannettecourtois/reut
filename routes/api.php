@@ -1,0 +1,20 @@
+<?php
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\StudentController;
+
+Route::post('/students', [StudentController::class, 'store']);
+Route::get('/students', [StudentController::class, 'index']);
+Route::get('/test', function () {
+    return response()->json(['ok' => true]);
+});
+
+use App\Http\Controllers\RoleController;
+use App\Http\Controllers\AssociationController;
+
+Route::get('/roles', [RoleController::class, 'index']);
+Route::post('/roles', [RoleController::class, 'store']);
+
+Route::get('/associations', [AssociationController::class, 'index']);
+Route::post('/associations', [AssociationController::class, 'store']);
