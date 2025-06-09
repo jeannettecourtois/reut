@@ -9,9 +9,8 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/home', function () {
-    return Inertia::render("Home");
-    return view('welcome');
+Route::get('/', function () {
+    return inertia('Home');
 });
 
 Route::get('/rooms', [RoomController::class, 'index']);
