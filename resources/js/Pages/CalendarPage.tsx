@@ -7,6 +7,8 @@ import getDay from 'date-fns/getDay';
 import fr from 'date-fns/locale/fr';
 import axios from 'axios';
 import 'react-big-calendar/lib/css/react-big-calendar.css';
+import Header from '../Components/Header';
+import Footer from '../Components/Footer';
 
 const locales = {
   fr: fr,
@@ -42,6 +44,8 @@ const CalendarPage = () => {
   }, []);
 
   return (
+    <>
+    <Header></Header>
     <div style={{ height: '600px', margin: '20px' }}>
       <h2>Calendrier des réservations</h2>
       <Calendar
@@ -52,6 +56,8 @@ const CalendarPage = () => {
         style={{ height: 500 }}
       />
     </div>
+    <Footer></Footer>
+    </>
   );
 };
 
