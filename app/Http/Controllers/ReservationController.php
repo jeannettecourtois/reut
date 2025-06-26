@@ -8,7 +8,7 @@ use App\Models\Reservation;
 
 class ReservationController extends Controller
 {
-    // getting all the reservations 
+    // getting all the reservations json format
     public function index() {
         $reservations = Reservation::all();
         return response()->json($reservations);

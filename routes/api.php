@@ -3,6 +3,7 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\StudentController;
+use App\Http\Controllers\ReservationController;
 
 Route::post('/students', [StudentController::class, 'store']);
 Route::get('/students', [StudentController::class, 'index']);
@@ -18,3 +19,8 @@ Route::post('/roles', [RoleController::class, 'store']);
 
 Route::get('/associations', [AssociationController::class, 'index']);
 Route::post('/associations', [AssociationController::class, 'store']);
+
+
+
+Route::get('/reservations', [ReservationController::class, 'index']);
+Route::post('/reservations', [ReservationController::class, 'store']);
