@@ -6,12 +6,8 @@ use Inertia\Inertia;
 
 Route::get('/', function () {
     return Inertia::render("Home");
-    return view('welcome');
 });
 
-Route::get('/', function () {
-    return inertia('Home');
-});
 
 Route::get('/calendar', function () {
     return Inertia::render('CalendarPage');
