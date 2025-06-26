@@ -34,7 +34,7 @@ const Main = () => {
         <p>
           Chaque réservation aide la communauté à mieux organiser les activités de l'école, alors n'hésite pas à utiliser RÉUT, et à respecter les créneaux pour que tout le monde en profite !
         </p>
-        <button style={buttonStyle}>Réserver une salle</button>
+        <a href="/calendar"><button style={buttonStyle}>Réserver une salle</button></a>
       </div>
 
       {/* Bloc Mot des auteurs */}

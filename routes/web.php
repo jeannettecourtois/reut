@@ -13,6 +13,11 @@ Route::get('/', function () {
     return inertia('Home');
 });
 
+Route::get('/calendar', function () {
+    return Inertia::render('CalendarPage');
+});
+
+
 
 
 Route::get('/rooms', [RoomController::class, 'index']);
