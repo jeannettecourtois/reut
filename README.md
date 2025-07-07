@@ -21,6 +21,8 @@ License
 Contact
 
 1. About RéUT
+
+
 RéUT is a web platform designed to facilitate the internal management of UTC student associations. The goal is to centralize tools and features to help associations organize reservations, manage rooms and student requests, and improve visibility across activities.
 
 The application is still in development, with a strong focus on improving the reservation calendar feature and offering an intuitive interface for students to request and book spaces.
@@ -28,6 +30,8 @@ The application is still in development, with a strong focus on improving the re
 ![alt text](image.png)
 
 2. Authors & Contribution
+
+
 RéUT was initiated and developed as part of a student project at UTC.
 
 Project contributor:
@@ -45,6 +49,8 @@ Stéphane BONNET (supervisor)
 If you're a UTC student and wish to contribute, feel free to get in touch — your help is always welcome!
 
 3. Main Features
+
+
 Feature	Description	Status
 User authentication (planned)	Users can log in via CAS/OAuth	In progress
 Calendar display	View room availability via a calendar interface	In Progess
