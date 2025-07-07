@@ -4,6 +4,8 @@ import {createInertiaApp } from '@inertiajs/react'
 import {resolvePageComponent} from 'laravel-vite-plugin/inertia-helpers'
 import 'bootstrap'
 import 'bootstrap/dist/css/bootstrap.min.css'
+import '../css/app.css'; // ✅ très important
+
 
 createInertiaApp({
     // Below you can see that we are going to get all React components from resources/js/Pages folder
