@@ -1,6 +1,7 @@
 // tailwind.config.js
 import defaultTheme from "tailwindcss/defaultTheme";
-import flowbite from "flowbite-react/tailwind";
+import flowbite from "flowbite/plugin";
+
 
 /** @type {import('tailwindcss').Config} */
 export default {
@@ -11,6 +12,7 @@ export default {
         "./resources/**/*.js",
         "./resources/**/*.jsx",
         "./resources/**/*.tsx",
+        "./node_modules/flowbite/**/*.js", 
     ],
     theme: {
         extend: {
@@ -27,5 +29,7 @@ export default {
             },
         },
     },
-    plugins: [flowbite.plugin()],
+    plugins: [
+        flowbite,
+    ],
 };

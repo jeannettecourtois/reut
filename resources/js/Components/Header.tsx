@@ -1,10 +1,11 @@
 import React from "react";
 import Logo from "./Logo";
+import Nav from "./Nav";
 const Header = () => {
     return (
-    <header className="bg-pink p-5">
+    <header className="bg-pink-4 sticky top-0 z-20 mx-auto flex w-full items-center justify-between">
       <Logo></Logo>
-      <h1 className="text-3xl font-bold underline">Couleur personnalisée 🎨</h1>
+      <Nav></Nav>
     </header>
   );
 };
