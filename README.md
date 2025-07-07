@@ -20,7 +20,7 @@ License
 
 Contact
 
-1. About RéUT
+# About RéUT
 
 
 RéUT is a web platform designed to facilitate the internal management of UTC student associations. The goal is to centralize tools and features to help associations organize reservations, manage rooms and student requests, and improve visibility across activities.
@@ -29,7 +29,7 @@ The application is still in development, with a strong focus on improving the re
 
 ![alt text](image.png)
 
-2. Authors & Contribution
+# Authors & Contribution
 
 
 RéUT was initiated and developed as part of a student project at UTC.
@@ -48,7 +48,7 @@ Stéphane BONNET (supervisor)
 
 If you're a UTC student and wish to contribute, feel free to get in touch — your help is always welcome!
 
-3. Main Features
+# Main Features
 
 
 Feature	Description	Status
@@ -58,13 +58,13 @@ View reservations	See all current reservations	In Progress
 Admin validation of reservations	Admin panel to accept/reject reservations	Planned
 SweetAlert confirmations	Visual confirmation popups for user actions	To Do
 
-4. Use Case Diagram
+# Use Case Diagram
 
 
-5. Database Schemas
+# Database Schemas
 ![alt text](mcd.png)
 
-6. Technologies Used
+# Technologies Used
 Backend: Laravel 10 (PHP 8.3)
 
 Frontend: React 19 + Tailwind CSS
@@ -75,7 +75,7 @@ Date management: date-fns
 
 Other tools: SweetAlert, Inertia.js
 
-7. Installation & Running
+# Installation & Running
 Requirements:
 PHP 8+
 
@@ -86,26 +86,25 @@ Node.js
 MySQL
 
 Steps:
-# Clone repository
+
 git clone [your_repo_url]
 cd reut
 
-# Install dependencies
+
 composer install
 npm install
 
-# Run development servers
+
 npm run dev       # Starts frontend + live reload
 php artisan serve # Starts backend server at http://localhost:8000
 
-# Migrate and seed database
 php artisan migrate --seed
 Make sure your .env file is correctly configured with DB credentials and app settings.
 
-8. License
+# License
 This project is open-source and distributed for non-commercial use only. For any use in production or distribution, please request prior permission from the author.
 
-9. Contact
+# Contact
 If you have questions, feedback or want to contribute, please contact:
 
 📧 jeannette
