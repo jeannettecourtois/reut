@@ -1,7 +1,9 @@
 🌍 RéUT - README
+
 Welcome to the code repository for the RéUT platform! We're excited that you're curious about this initiative. Below you'll find a full overview of the project, its purpose, features, technical stack, and installation guide.
 
 📑 Table of Contents
+
 About RéUT
 
 Authors & Contribution
@@ -53,13 +55,32 @@ If you're a UTC student and wish to contribute, feel free to get in touch — yo
 
 Feature	Description	Status
 User authentication (planned)	Users can log in via CAS/OAuth	In progress
+
 Calendar display	View room availability via a calendar interface	In Progess
+
 View reservations	See all current reservations	In Progress
+
 Admin validation of reservations	Admin panel to accept/reject reservations	Planned
+
 SweetAlert confirmations	Visual confirmation popups for user actions	To Do
 
 # Use Case Diagram
 
+| ID  | Name                                       | Actor(s)                                | Description                                                                                                                            | Preconditions                                    | Postconditions                            |
+| --- | ------------------------------------------ | --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ | ----------------------------------------- |
+| UC0 | Log into the PDA website                   | All UTC students                        | First step before accessing the RéUT platform.                                                                                         | Must be a UTC student                            | Access to various services including RéUT |
+| UC1 | Access the RéUT platform                   | All UTC students                        | Access is granted via OAuth.                                                                                                           | Log into the PDA site, click “Services” → “RéUT” | Students can now reserve rooms            |
+| UC2 | Book a room (non-association student)      | UTC student, not in an association      | Any UTC student can reserve a music or dance room for personal use, up to 3 hours per week.                                            | Must be on the RéUT site                         | Student has a reserved room               |
+| UC3 | Book a room (association member)           | UTC student, member of an association   | Association members can reserve MDE meeting rooms or the art room (art room bookings only from 9:00 to 18:30).                         | Must be on the RéUT site                         | Association has a reserved room           |
+| UC4 | Book a room (association president)        | Association president                   | Can book music/dance rooms. Limitation: cannot reserve meeting/music/dance rooms more than 2 weeks in advance.                         | Must be on the RéUT site                         | President has a reserved room             |
+| UC5 | Book a room (BDE and Poles)                | BDE and Poles                           | Can book without limits and up to 2 weeks in advance. They may also create recurring bookings (daily, weekly, bi-weekly).              | Must be on the RéUT site                         | Room reserved for BDE or Poles            |
+| UC6 | Modify or delete a reservation             | Association members                     | Can modify or delete reservations for their association’s rooms.                                                                       | Must be on the RéUT site                         | Reservation modified or deleted           |
+| UC7 | Allow others to also reserve the same room | Association member                      | Member booking an art or dance room may check an option to allow others to also book that room in the same time slot.                  | On RéUT, and booking an art or dance room        | Slot may be shared by others              |
+| UC8 | CRUD actions on reservations               | PAE president & local reps, BDE leaders | PAE president and local reps can manage music/dance room reservations. BDE president and local teams can manage MDE room reservations. | Must be on the RéUT site                         | Modifications made                        |
+| UC9 | Access the admin interface                 | PAE president & local reps, BDE leaders | Can update or delete rooms if names/functions change (e.g., no longer a meeting room).                                                 | Must log into PDA with admin access              | Admin changes applied                     |
+
+
+![alt text](usecase.png)
 
 # Database Schemas
 ![alt text](mcd.png)
