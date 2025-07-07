@@ -54,15 +54,15 @@ If you're a UTC student and wish to contribute, feel free to get in touch — yo
 
 
 Feature	Description	Status
-User authentication (planned)	Users can log in via CAS/OAuth	In progress
+User authentication (planned)	Users can log in via CAS/OAuth	(In progress)
 
-Calendar display	View room availability via a calendar interface	In Progess
+Calendar display	View room availability via a calendar interface	(In Progess)
 
-View reservations	See all current reservations	In Progress
+View reservations	See all current reservations	(In Progress)
 
-Admin validation of reservations	Admin panel to accept/reject reservations	Planned
+Admin validation of reservations	Admin panel to accept/reject reservations	(Planned)
 
-SweetAlert confirmations	Visual confirmation popups for user actions	To Do
+SweetAlert confirmations	Visual confirmation popups for user actions	(To Do)
 
 # Use Case Diagram
 
@@ -117,7 +117,7 @@ npm install
 
 
 npm run dev       # Starts frontend + live reload
-php artisan serve # Starts backend server at http://localhost:8000
+php artisan serve # Starts backend server at http://127.0.0.1:8000. 
 
 php artisan migrate --seed
 Make sure your .env file is correctly configured with DB credentials and app settings.
