@@ -118,5 +118,6 @@ This project is distributed under the [Creative Commons Attribution-NonCommercia
 
 ## 📧 Contact
 
-Questions or feedback? Email **jeannette** or reach out via GitLab.
+Questions or feedback? Email **jeannette** or reach out via GitLab
+(jeannette.garea.c@gmail.com).
 
