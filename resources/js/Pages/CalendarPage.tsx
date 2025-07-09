@@ -47,8 +47,8 @@ const CalendarPage = () => {
     <>
     <Header></Header>
     <div style={{ height: '600px', margin: '20px' }}>
-      <h2>Calendrier des réservations</h2>
-      <Calendar
+      <h2 className='text-white'>Calendrier des réservations</h2>
+      <Calendar className='text-white'
         localizer={localizer}
         events={events}
         startAccessor="start"
