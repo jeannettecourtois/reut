@@ -16,6 +16,8 @@ Database Schemas
 
 Technologies Used
 
+OAuth 2.0 Client Library
+
 Installation & Running
 
 License
@@ -85,6 +87,13 @@ SweetAlert confirmations	Visual confirmation popups for user actions	(To Do)
 # Database Schemas
 ![alt text](mcd.png)
 
+
+# OAuth 2.0 Client Library
+
+
+![alt text](<Oauth UTC.png>)
+
+
 # Technologies Used
 Backend: Laravel 10 (PHP 8.3)
 
@@ -94,7 +103,7 @@ Calendar library: react-big-calendar
 
 Date management: date-fns
 
-Other tools: SweetAlert, Inertia.js
+Other tools: SweetAlert, Inertia.js, 
 
 # Installation & Running
 Requirements:
