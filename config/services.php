@@ -35,4 +35,22 @@ return [
         ],
     ],
 
+    'oauth' => [
+    'client_id' => env('OAUTH_CLIENT_ID'),
+    'client_secret' => env('OAUTH_CLIENT_SECRET'),
+    'redirect_uri' => env('OAUTH_REDIRECT_URI'),
+
+    'authorize_url' => env('OAUTH_AUTHORIZE_URL'),
+    'access_token_url' => env('OAUTH_TOKEN_URL'),
+
+    'resource' => [
+        'owner_details_url' => env('OAUTH_RESOURCE_OWNER_URL'),
+        'current_associations_url' => env('OAUTH_RESOURCE_ASSOC_URL'),
+    ],
+
+    'logout_url' => env('OAUTH_LOGOUT_URL'),
+    'scopes' => env('OAUTH_SCOPES'),
+],
+
+
 ];

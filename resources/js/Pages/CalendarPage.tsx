@@ -25,23 +25,33 @@ const localizer = dateFnsLocalizer({
 const CalendarPage = () => {
   const [events, setEvents] = useState([]);
 
-  useEffect(() => {
-    axios.get('http://127.0.0.1:8000/api/reservations')
-      .then(response => {
-        const data = response.data;
+useEffect(() => {
+  axios.get('http://127.0.0.1:8000/api/rooms')
+    .then(response => {
+      const data = response.data;
 
-        const formattedEvents = data.map((item: any) => ({
-          title: `Réservation étudiant ${item.student_id}`,
-          start: new Date(item.date + 'T' + item.start_time),
-          end: new Date(item.date + 'T' + item.end_time),
-        }));
+      const now = new Date();
+      const formattedEvents = data.map((room: any, index: number) => {
+        const start = new Date(now);
+        start.setDate(now.getDate() + index); // Décaler les dates
 
-        setEvents(formattedEvents);
-      })
-      .catch(error => {
-        console.error('Erreur API:', error);
+        const end = new Date(start);
+        end.setHours(end.getHours() + 1); // Durée fictive : 1h
+
+        return {
+          title: `${room.type} Room`,
+          start,
+          end,
+        };
       });
-  }, []);
+
+      setEvents(formattedEvents);
+    })
+    .catch(error => {
+      console.error('Erreur API:', error);
+    });
+}, []);
+
 
   return (
     <>
@@ -66,10 +76,3 @@ export default CalendarPage;
 
 
 
-// const events = [
-//   {
-//     title: "Salle d'Art",
-//     start: new Date(2025, 5, 26, 10), 
-//     end: new Date(2025, 5, 26, 11),   
-//   },
-// ];

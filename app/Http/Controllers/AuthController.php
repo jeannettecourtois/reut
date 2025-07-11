@@ -49,6 +49,7 @@ class AuthController extends Controller
      */
     public function login(Request $request)
     {
+        dd("login"); // Test
         // Save the previous URL as the intended url to redirect after login
         $request->session()->put('url.intended', url()->previous());
 

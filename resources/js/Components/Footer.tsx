@@ -66,7 +66,7 @@ const Footer = () => {
                 <i className="bi bi-list-check" />
                 <span>Mentions Légales</span>
               </a>
-              <a href="#" className="flex items-center gap-2 hover:text-purple-400 hover:underline">
+              <a href="/privacy-policies" className="flex items-center gap-2 hover:text-purple-400 hover:underline">
                 <i className="bi bi-shield-check" />
                 <span>Politiques de confidentialité</span>
               </a>
