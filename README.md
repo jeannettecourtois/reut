@@ -56,6 +56,10 @@ cp .env.example .env
 php artisan key:generate
 php artisan serve
 ```
+If MYSQL shutdown unexpectedly in XAMPP:
+
+1) Try stopping , go to services, for windows users, and right click the MySQL file and stop the service, then open XAMPP and start MySQL.
+2) Watch the following video to solve the problem: https://www.youtube.com/watch?v=6iLue3EFBWU 
 
 ### 🗃️ Database
 

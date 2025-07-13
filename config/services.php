@@ -36,21 +36,18 @@ return [
     ],
 
     'oauth' => [
-    'client_id' => env('OAUTH_CLIENT_ID'),
-    'client_secret' => env('OAUTH_CLIENT_SECRET'),
-    'redirect_uri' => env('OAUTH_REDIRECT_URI'),
-
-    'authorize_url' => env('OAUTH_AUTHORIZE_URL'),
-    'access_token_url' => env('OAUTH_TOKEN_URL'),
-
-    'resource' => [
-        'owner_details_url' => env('OAUTH_RESOURCE_OWNER_URL'),
-        'current_associations_url' => env('OAUTH_RESOURCE_ASSOC_URL'),
-    ],
-
-    'logout_url' => env('OAUTH_LOGOUT_URL'),
-    'scopes' => env('OAUTH_SCOPES'),
-],
+        'client_id' => env('OAUTH_CLIENT_ID'),
+        'client_secret' => env('OAUTH_CLIENT_SECRET'),
+        'redirect_uri' => env('OAUTH_REDIRECT_URI', 'https://assos.utc.fr/auth/callback'),
+        'scopes' => env('OAUTH_SCOPES', 'users-infos read-assos'),
+        'authorize_url' => env('OAUTH_AUTHORIZE_URL', 'https://auth.assos.utc.fr/oauth/authorize'),
+        'access_token_url' => env('OAUTH_ACCESS_TOKEN_URL', 'https://auth.assos.utc.fr/oauth/token'),
+        'resource' => [
+            'owner_details_url' => env('OAUTH_RESOURCE_OWNER_DETAILS', 'https://auth.assos.utc.fr/api/user'),
+            'current_associations_url' => env('OAUTH_RESOURCE_CURRENT_ASSOCIATIONS_URL', 'https://auth.assos.utc.fr/api/user/associations/current'),
+        ],
+        'logout_url' => env('OAUTH_LOGOUT_URL', 'https://auth.assos.utc.fr/logout'),
+    ]
 
 
 ];

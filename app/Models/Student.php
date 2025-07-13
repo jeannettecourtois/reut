@@ -2,32 +2,40 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
-use App\Models\Role;
-use App\Models\Association;
-use App\Models\Reservation;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
+use Laravel\Sanctum\HasApiTokens;
 
-class Student extends Model
+class Student extends Authenticatable
 {
-    //List of columns 
-    protected $fillable = ['name', 'surname', 'role_id'];
+    use HasApiTokens, Notifiable;
 
-    //Relations 
-    //1. A student has an unique role
+    protected $fillable = [
+        'id',             // si tu veux gérer manuellement l’UUID
+        'name',
+        'surname',
+        'email',
+        'password',
+        'role_id',
+        'dark_theme',
+        'language',
+    ];
+
+    protected $hidden = ['password', 'remember_token'];
+
+    protected $casts = [
+        'email_verified_at' => 'datetime',
+    ];
+
     public function role(){
         return $this->belongsTo(Role::class);
     }
-
-    //2. A student can make multiple reservations
-
-    public function reservations(){
-        return $this->hasMany(Reservation::class);
-    }
-
-    //3. A student belongs to an association 
 
     public function associations(){
         return $this->belongsToMany(Association::class);
     }
 
+    public function reservations(){
+        return $this->hasMany(Reservation::class);
+    }
 }

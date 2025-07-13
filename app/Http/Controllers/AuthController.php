@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Auth;
-use App\Models\User;
+use App\Models\Student;
 use League\OAuth2\Client\Provider\GenericProvider;
 use League\OAuth2\Client\Provider\Exception\IdentityProviderException;
 
@@ -49,12 +49,14 @@ class AuthController extends Controller
      */
     public function login(Request $request)
     {
-        dd("login"); // Test
+        
         // Save the previous URL as the intended url to redirect after login
         $request->session()->put('url.intended', url()->previous());
 
         // Generate a random state parameter
         $state = bin2hex(random_bytes(16));
+        
+        error_log("State :".$state);
         $request->session()->put('oauth2state', $state);
         // Redirect the user to the OAuth2 authorization URL
         $authorizationUrl = $this->provider->getAuthorizationUrl([
@@ -71,7 +73,7 @@ class AuthController extends Controller
      * @param  UserController $userController The user controller instance.
      * @return \Illuminate\Http\RedirectResponse
      */
-    public function callback(Request $request, UserController $userController)
+    public function callback(Request $request, StudentController $studentController)
     {
         // Retrieve the state parameter from the session
         $storedState = $request->session()->pull('oauth2state');
@@ -111,10 +113,10 @@ class AuthController extends Controller
             }
 
             // Create or update the user in the database
-            $user = $userController->createOrUpdateUser($userDetails, $currentAssociations);
+            $student = $studentController->createOrUpdateUser($userDetails, $currentAssociations);
 
             // Store the user in the session
-            Auth::login($user);
+            Auth::login($student);
 
             // Redirect to the intended url or home if not set
             return redirect()->intended(route('home'));
