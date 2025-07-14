@@ -10,10 +10,7 @@ import 'react-big-calendar/lib/css/react-big-calendar.css';
 import Header from '../Components/Header';
 import Footer from '../Components/Footer';
 
-const locales = {
-  fr: fr,
-};
-
+const locales = { fr };
 const localizer = dateFnsLocalizer({
   format,
   parse,
@@ -24,54 +21,66 @@ const localizer = dateFnsLocalizer({
 
 const CalendarPage = () => {
   const [events, setEvents] = useState([]);
+  const [userStatus, setUserStatus] = useState<string | null>(null);
 
-useEffect(() => {
-  axios.get('http://127.0.0.1:8000/api/rooms')
-    .then(response => {
-      const data = response.data;
+  useEffect(() => {
+    
+    axios.get('http://127.0.0.1:8000/api/students') 
+      .then(response => {
+        setUserStatus(response.data.status);
+      })
+      .catch(err => console.error('Erreur user:', err));
+  }, []);
 
-      const now = new Date();
-      const formattedEvents = data.map((room: any, index: number) => {
-        const start = new Date(now);
-        start.setDate(now.getDate() + index); // Décaler les dates
+  useEffect(() => {
+    if (!userStatus) return;
 
-        const end = new Date(start);
-        end.setHours(end.getHours() + 1); // Durée fictive : 1h
+    axios.get('http://127.0.0.1:8000/api/rooms')
+      .then(response => {
+        const data = response.data;
 
-        return {
-          title: `${room.type} Room`,
-          start,
-          end,
-        };
-      });
+        // Filtrer selon le statut
+        const visibleRooms = userStatus === 'NON_MEMBRE'
+          ? data.filter((room: any) => room.type === 'art')
+          : data;
 
-      setEvents(formattedEvents);
-    })
-    .catch(error => {
-      console.error('Erreur API:', error);
-    });
-}, []);
+        const events = visibleRooms.map((room: any) => {
+          const start = new Date(`${room.available_day}T${room.available_from}`);
+          const end = new Date(`${room.available_day}T${room.available_to}`);
 
+          return {
+            title: room.name,
+            start,
+            end,
+          };
+        });
+
+        setEvents(events);
+      })
+      .catch(error => console.error('Erreur API:', error));
+  }, [userStatus]);
 
   return (
     <>
-    <Header></Header>
-    <div style={{ height: '600px', margin: '20px' }}>
-      <h2 className='text-white'>Calendrier des réservations</h2>
-      <Calendar className='text-white'
-        localizer={localizer}
-        events={events}
-        startAccessor="start"
-        endAccessor="end"
-        style={{ height: 500 }}
-      />
-    </div>
-    <Footer></Footer>
+      <Header />
+      <div style={{ height: '600px', margin: '20px' }}>
+        <h2 className='text-white'>Calendrier des réservations</h2>
+        <Calendar
+          className='text-white'
+          localizer={localizer}
+          events={events}
+          startAccessor="start"
+          endAccessor="end"
+          style={{ height: 500 }}
+        />
+      </div>
+      <Footer />
     </>
   );
 };
 
 export default CalendarPage;
+
 
 
 
