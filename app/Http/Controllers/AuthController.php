@@ -119,7 +119,7 @@ class AuthController extends Controller
             Auth::login($student);
 
             // Redirect to the intended url or home if not set
-            return redirect()->intended(route('home'));
+            return redirect()->route('home');
 
         } catch (IdentityProviderException $e) {
             abort(400, 'Authentication failed: ' . $e->getMessage());
@@ -145,6 +145,6 @@ class AuthController extends Controller
         // Regenerate the CSRF token
         $request->session()->regenerateToken();
 
-        return redirect(config('services.oauth.logout_url'));
+        return redirect('/');
     }
 }

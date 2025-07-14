@@ -13,9 +13,9 @@ Route::get('/calendar', function () {
     return Inertia::render('CalendarPage');
 });
 
-Route::get('/home_reserve', function() {
+Route::get('/home', function() {
     return Inertia::render('HomeReserve');
-});
+})->name('home');
 
 Route::get('/privacy-policies', function() {
     return Inertia::render('PageConfidentiality');

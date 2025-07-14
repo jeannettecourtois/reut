@@ -12,12 +12,17 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('students', function (Blueprint $table) {
-            $table->id();
-            $table->string('name');
-            $table->string('firstname');
-            $table->enum('status', ['NON_MEMBRE', 'MEMBRE', 'PRESIDENT', 'PAE', 'POLES', 'BDE']);
-            $table->timestamps(); // created_at et updated_at
-        });
+            $table->uuid('id')->primary(); // UUID
+            $table->string('name'); // nom de famille
+            $table->string('surname'); // prénom
+            $table->string('email')->unique();
+            $table->enum('status', ['NON_MEMBRE', 'MEMBRE', 'PRESIDENT', 'PAE', 'POLES', 'BDE'])->default('NON_MEMBRE');
+            $table->foreignId('role_id')->nullable()->constrained('roles')->onDelete('set null');
+            $table->boolean('dark_theme')->default(false);
+            $table->string('language')->default('fr');
+            $table->timestamps();
+});
+
     }
 
     /**

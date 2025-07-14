@@ -15,7 +15,9 @@ class StudentSeeder extends Seeder
     {
         Student::create([
             'name' => 'Courtois',
-            'firstname' => 'Jeannette'
+            'surname' => 'Jeannette',
+            'email' => 'jeannette.garea.c@gmail.com', 
+            'status' => 'MEMBRE',
 
         ]);
         

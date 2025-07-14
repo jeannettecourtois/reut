@@ -35,7 +35,7 @@ const MainReserve = () => {
                         </div>
 
                         <div className="flex justify-center p-2">
-                          <a href="/auth/login">
+                          <a href="/calendar">
                             <button className="bg-pink-2 text-white px-6 py-2 rounded-full hover:bg-pink-1 transition">
                                 Réserver une salle
                             </button>

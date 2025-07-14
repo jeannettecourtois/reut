@@ -19,11 +19,10 @@ return new class extends Migration
             $table->enum('recurrence', ['none', 'daily', 'weekly', 'bi_monthly'])->default('none');
             $table->enum('status', ['confirmed', 'pending', 'canceled'])->default('pending');
             $table->boolean('open_to_others')->default(false);
-        
-            $table->foreignId('student_id')->constrained('students')->onDelete('cascade');
+            $table->uuid('student_id');
+            $table->foreign('student_id')->references('id')->on('students')->onDelete('cascade');
             $table->foreignId('room_id')->constrained('rooms')->onDelete('cascade');
             $table->foreignId('association_id')->nullable()->constrained('associations')->nullOnDelete();
-        
             $table->timestamps();
         });
         

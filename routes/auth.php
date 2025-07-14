@@ -23,3 +23,4 @@ Route::prefix('auth')->name('auth.')->group(function () {
 // Fallback optionnel pour rediriger vers /auth/login si /login est utilisé
 Route::get('/login', fn () => redirect()->route('auth.login'))->name('login');
 
+

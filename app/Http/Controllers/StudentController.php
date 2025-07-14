@@ -4,41 +4,98 @@ namespace App\Http\Controllers;
 
 use App\Models\Student;
 use Illuminate\Http\Request;
+use App\Models\Association;
+use Illuminate\Support\Facades\Auth;
 
 class StudentController extends Controller
 {
     /**
-     * Create or update a student based on OAuth details
+     * Create or update a student based on OAuth details.
      *
-     * @param array $userDetails
+     * @param array|null $userDetails
      * @param array|null $currentAssociations
      * @return Student
      */
-    public function createOrUpdateStudent(array $userDetails, ?array $currentAssociations)
+    public function createOrUpdateUser($userDetails, $currentAssociations)
     {
+        $status = 'NON_MEMBRE';
+        $roleId = null;
+
+        // Exemple d'extraction de rôle depuis les associations OAuth
+        if ($currentAssociations != null) {
+            foreach ($currentAssociations as $association) {
+                error_log(json_encode($association));
+                error_log("\n");
+                error_log($association['login']);
+                error_log("\n");
+                error_log($association['user_role']['type']);
+                error_log("\n");
+            }
+        }
+
         $student = Student::updateOrCreate(
-            ['id' => $userDetails['uuid']], 
+            ['id' => $userDetails['uuid']],
             [
-                'id' => $userDetails['uuid'], 
-                'name' => $userDetails['firstName'],
-                'surname' => $userDetails['lastName'],
+                'id' => $userDetails['uuid'],
+                'surname' => $userDetails['firstName'], // prénom
+                'name' => $userDetails['lastName'],     // nom
                 'email' => $userDetails['email'],
-                // 'role_id' => ... (optionnel si fourni via $currentAssociations)
+                'status' => $status, 
+                'role_id' => $roleId,
             ]
         );
 
         return $student;
     }
 
-    // Reste de tes méthodes :
-    public function index()
+    /**
+     * Update the dark theme preference of the authenticated user.
+     *
+     * @param Request $request
+     * @return \Illuminate\Http\Response
+     */
+    public function updateDarkThemePreference(Request $request)
     {
-        return response()->json(Student::all());
+        $jsonData = $request->json()->all();
+        $darkTheme = $jsonData['darkTheme'];
+
+        $user = Student::find(Auth::user()->id);
+        $user->dark_theme = $darkTheme;
+        $user->save();
+
+        return response('', 200);
     }
 
-    public function store(Request $request)
+    /**
+     * Update language preference of the authenticated user.
+     *
+     * @param string $language
+     * @return \Illuminate\Http\Response
+     */
+    public static function updateLanguagePreference($language)
     {
-        $student = Student::create($request->only(['name', 'surname', 'email']));
-        return response()->json($student);
+        $user = Student::find(Auth::user()->id);
+        $user->language = $language;
+        $user->save();
+
+        return response('', 200);
+    }
+
+    /**
+     * Retrieve a user by ID or email.
+     *
+     * @param string $identifier
+     * @return \App\Models\Student|null
+     */
+    private static function getUserByIdentifier($identifier)
+    {
+        if (filter_var($identifier, FILTER_VALIDATE_EMAIL)) {
+            return Student::where('email', $identifier)->first();
+        }
+
+        return Student::where('id', $identifier)->first();
     }
 }
+
+
+
