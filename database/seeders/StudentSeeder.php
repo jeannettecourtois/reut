@@ -14,10 +14,10 @@ class StudentSeeder extends Seeder
     public function run(): void
     {
         Student::create([
-            'name' => 'Courtois',
-            'surname' => 'Jeannette',
-            'email' => 'jeannette.garea.c@gmail.com', 
-            'status' => 'MEMBRE',
+            // 'name' => 'Courtois',
+            // 'surname' => 'Jeannette',
+            // 'email' => 'jeannette.garea.c@gmail.com', 
+            // 'status' => 'MEMBRE',
 
         ]);
         
