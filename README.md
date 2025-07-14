@@ -87,6 +87,23 @@ npm run dev
 
 ![alt text](usecase.png)
 
+
+| ID  | Name                                 | Actor(s)                                      | Description                                                                                                                             | Preconditions                                          | Postconditions                            |
+| --- | ------------------------------------ | --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | ----------------------------------------- |
+| UC0 | Log into the PAE site                | All UTC students                              | First step before accessing the RéUT platform.                                                                                          | Be a UTC student                                       | Access to various services including RéUT |
+| UC1 | Access the RéUT platform             | All UTC students                              | Access to the platform is handled via OAuth.                                                                                            | Log into the PDA site and click on “Services” → “RéUT” | The user can now make room reservations   |
+| UC2 | Book a room (non-association member) | UTC student not part of an association        | Any student can book a music or dance room, up to 3h per week, for personal use.                                                        | Be on the RéUT platform                                | The student has a reserved room           |
+| UC3 | Book a room (association member)     | UTC student who is a member of an association | Members can reserve meeting rooms (Réu 1, Réu 2, PSEC, PVDC, PTE, PAE) or the Art room (only between 9am–6:30pm) for their association. | Be on the RéUT platform                                | The association has a reserved room       |
+| UC4 | Book a room (association president)  | Association president                         | Can reserve music or dance rooms.                                                                                                       | Be on the RéUT platform                                | Room successfully reserved                |
+|     |                                      |                                               | **Limit:** Cannot book more than 2 weeks in advance.                                                                                    |                                                        |                                           |
+| UC5 | Book a room (BDE or Pôles)           | BDE and Pôles                                 | Can reserve any room without restrictions. Can also reserve recurring slots (daily, weekly, bi-monthly) over a full semester.           | Be on the RéUT platform                                | Room successfully reserved                |
+| UC6 | Edit or cancel a reservation         | Association members                           | They can update or delete upcoming reservations.                                                                                        | Be on the RéUT platform                                | Reservation modified or deleted           |
+| UC7 | Allow shared reservation             | Association members                           | When booking a dance or art room, a checkbox lets them allow other users to also reserve that room during the same slot.                | Be on the RéUT platform and have a valid booking       | Room is open to shared reservation        |
+| UC8 | CRUD reservations (admin-level)      | PAE/BDE presidents and local managers/teams   | They can create, read, update, and delete any reservation (music/dance or meeting rooms) depending on their organization.               | Be on the RéUT platform                                | CRUD changes applied                      |
+| UC9 | Access the admin panel               | PAE/BDE presidents and local managers/teams   | Can rename or delete rooms that are no longer in use (e.g., change of function or removal).                                             | Log into the PDA site                                  | Room database updated                     |
+
+
+
 ## 🖁️ Database Schema
 
 ![alt text](mcd.png)
