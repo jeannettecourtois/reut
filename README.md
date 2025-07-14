@@ -106,7 +106,7 @@ npm run dev
 
 ## 🖁️ Database Schema
 
-![alt text](mcd.png)
+![alt text](mcd-1.png)
 
 ## 🔑 OAuth Setup
 
