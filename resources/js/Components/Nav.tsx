@@ -7,7 +7,7 @@ const NavLinks = () => {
         <>
             <div className="flex gap-1">
                 <i className="bi bi-list-check"></i>
-                <Link href="#">Mes Réservations</Link>
+                <Link href="/reservations">Mes Réservations</Link>
                 <i className="bi bi-book"></i>
             </div>
             <div>

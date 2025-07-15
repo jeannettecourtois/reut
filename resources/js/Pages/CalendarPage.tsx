@@ -20,7 +20,7 @@ const locales = {
 const localizer = dateFnsLocalizer({
   format,
   parse,
-  startOfWeek: () => 1, // Start week on Monday
+  startOfWeek: ()=> startOfWeek(new Date(), { weekStartsOn: 1 }), // Start week on Monday
   getDay,
   locales,
 });
@@ -44,7 +44,8 @@ const CalendarPage = () => {
           end.setHours(end.getHours() + 1); // Fake 1-hour event
 
           return {
-            title: `${room.type} Room`, // Corrected template literal
+            title: `${room.type} Room - ${room.name}`, 
+            //desc: `${room.description}`, 
             start,
             end,
           };

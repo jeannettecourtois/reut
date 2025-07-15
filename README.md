@@ -89,7 +89,8 @@ npm run dev
 
 1. We use the 3rd version of tailwindcss for this project: 3.4.17. 
 
-2. 
+2. Other tools: 
+- Sweetalert2
 
 ## 📂 Use Case Diagram
 
