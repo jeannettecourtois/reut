@@ -4,7 +4,7 @@ import {createInertiaApp } from '@inertiajs/react'
 import {resolvePageComponent} from 'laravel-vite-plugin/inertia-helpers'
 import 'bootstrap'
 import 'bootstrap/dist/css/bootstrap.min.css'
-import '../css/app.css'; // ✅ très important
+import '../css/app.css'; // do not forget
 
 
 createInertiaApp({
