@@ -41,7 +41,7 @@ class StudentController extends Controller
                 'name' => $userDetails['lastName'],     // name == nom de famille
                 'email' => $userDetails['email'],
                 'status' => $status, 
-                'role_id' => $role,
+                'role_id' => $roleId,
             ]
         );
 
