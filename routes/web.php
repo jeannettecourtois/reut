@@ -15,10 +15,14 @@ Route::get('/calendar', function () {
 
 Route::get('/home', function() {
     return Inertia::render('HomeReserve');
-})->name('home');
+})->name('home'); //After authentification, we are redirected to this page
 
 Route::get('/privacy-policies', function() {
     return Inertia::render('PageConfidentiality');
+});
+
+Route::get('/reservations', function() {
+    return Inertia::render('Reservations');
 });
 
 

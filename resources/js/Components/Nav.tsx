@@ -14,7 +14,7 @@ const NavLinks = () => {
                 <Link href="#">Partie administrateur</Link>
             </div>
             <div>
-              <Link href="#">Se déconnecter</Link>
+              <Link href="/auth/logout">Se déconnecter</Link>
             </div>
         </>
     );
