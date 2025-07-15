@@ -133,7 +133,7 @@ Route::post('/auth/logout', [AuthController::class, 'logout'])->name('logout');
 
 6. Test it at `http://localhost:8000/auth/login`
 
-- Logout by going to the following page: https://auth.assos.utc.fr/logout
+7. Logout by going to the following page: https://auth.assos.utc.fr/logout
 
 ## ⚖️ License
 

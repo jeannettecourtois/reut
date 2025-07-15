@@ -1,26 +1,30 @@
-import { usePage } from "@inertiajs/react";
+import { usePage } from '@inertiajs/react'; //Thanks to UsePage, we can have access to the props from Laravel (AppServiceProvider)
+//usePage is given by Inertia 
+
+type AuthUser = {
+  status?: keyof typeof statusLabels;
+};
+
+const statusLabels = {
+  NON_MEMBRE: "Non membre d'une association",
+  MEMBRE: "Membre d'une association",
+  PRESIDENT: "Président",
+  PAE: "Responsable PAE",
+  POLES: "Membre des pôles",
+  BDE: "Membre du BDE",
+};
 
 const Role = () => {
-    const { auth } = usePage().props;
-    console.log(auth);
-    const statusLabels = {
-        NON_MEMBRE: "Non membre d'une association",
-        MEMBRE: "Membre d'une association",
-        PRESIDENT: "Président",
-        PAE: "Responsable PAE",
-        POLES: "Membre des pôles",
-        BDE: "Membre du BDE",
-    };
-     
-    return (
-        
-        <div>
-            // @ts-ignore
-            <p className="text-white">
-                Statut: {(auth && statusLabels[auth.status] ) || "Indéfini"} 
-            </p>
-        </div>
-    );
+  const { auth } = usePage().props as unknown as { auth: AuthUser };
+
+  return (
+    <div>
+      <p className="text-white">
+        Statut: {statusLabels[auth.status ?? "NON_MEMBRE"] || "Indéfini"}
+      </p>
+    </div>
+  );
 };
 
 export default Role;
+
