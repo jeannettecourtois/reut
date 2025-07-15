@@ -10,6 +10,8 @@ class Student extends Authenticatable
 {
     use HasApiTokens, Notifiable;
 
+    public $incrementing = false; //id isn't a integer that auto-increments
+    protected $keyType = 'string'; //the uuid is a string
     protected $fillable = [
         'id',
         'name',
@@ -22,6 +24,19 @@ class Student extends Authenticatable
     ];
 
     protected $hidden = ['remember_token'];
+
+    //in order to use UUIDs
+
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::creating(function ($model) {
+            if (!$model->getKey()) {
+                $model->{$model->getKeyName()} = (string) Str::uuid();
+            }
+        });
+    }
 
     public function role()
     {

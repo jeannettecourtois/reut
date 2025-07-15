@@ -11,11 +11,13 @@ import Header from '../Components/Header';
 import Footer from '../Components/Footer';
 import Role from '@/Components/Role';
 import Swal from 'sweetalert2';
+import {usePage} from '@inertiajs/react';
 
 // Define locale for French calendar formatting
 const locales = {
   fr: fr,
 };
+
 
 // Setup localizer for the calendar (date-fns)
 const localizer = dateFnsLocalizer({
@@ -26,9 +28,23 @@ const localizer = dateFnsLocalizer({
   locales,
 });
 
-const handleEventClick = (event: any) => {
+
+
+
+const CalendarPage = () => {
+  type AuthUser = {
+  id?: string;
+};
+  const { auth } = usePage().props as unknown as { auth: AuthUser };
+  console.log(auth);
+  const [events, setEvents] = useState([]);
+  console.log("auth.id =", auth.id); 
+
+
+
+  const handleEventClick = (event: any) => {
   Swal.fire({
-    title: 'Confirmer la réservation',
+    title: 'Confirmer la réservation ?',
     html: `
       <p><strong>${event.title}</strong></p>
       <p>Début : ${event.start.toLocaleString()}</p>
@@ -40,11 +56,14 @@ const handleEventClick = (event: any) => {
     cancelButtonText: 'Annuler',
   }).then((result) => {
     if (result.isConfirmed) {
+      //'name', 'type', 'description', 'available_day', 'available_from', 'available_to'
       // Appel à ton API Laravel pour enregistrer la réservation
-      axios.post('/api/reservations', {
-        room_id: event.room_id, // à condition de l’avoir mis dans `event`
-        start_time: event.start,
-        end_time: event.end,
+      axios.post('http://127.0.0.1:8000/api/reservations', {
+        status : 'confirmed', 
+        student_id : auth.id,
+        room_id: event.room_id, 
+        start_time: event.start.toTimeString(),
+        end_time: event.end.toTimeString(),
         date: event.start.toISOString().split('T')[0],
       }).then(() => {
         Swal.fire('Réservé !', 'Votre réservation a été prise en compte.', 'success');
@@ -57,10 +76,6 @@ const handleEventClick = (event: any) => {
     }
   });
 };
-
-
-const CalendarPage = () => {
-  const [events, setEvents] = useState([]);
 
   useEffect(() => {
     // Fetch room data from backend
@@ -82,7 +97,7 @@ const CalendarPage = () => {
             //desc: `${room.description}`, 
             start,
             end,
-            romm_id : room.id
+            room_id : room.id
           };
         });
 

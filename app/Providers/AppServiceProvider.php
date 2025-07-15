@@ -21,6 +21,7 @@ class AppServiceProvider extends ServiceProvider
             //Variable shared with all the react Pages
             'auth' => function () {
                 $user = Auth::user();
+                error_log(`Error: `. Auth::user());
                 return $user ? [
                     'name' => $user->name,
                     'surname' => $user->surname,
