@@ -52,6 +52,15 @@ Interested in contributing? Contact us via email or GitLab!
 
 1. Want to quit the Vim wiew: write ":wq" in terminal (write + quit)
 
+### Inertia 
+
+1. Shared data 
+
+Inertia's server-side adapters all provide a method of making shared data available for every request. This is typically done outside of your controllers. Shared data will be automatically merged with the page props provided in your controller.
+
+For more information visit : https://inertiajs.com/shared-data 
+
+
 ### ⚙️ Backend
 
 ```bash

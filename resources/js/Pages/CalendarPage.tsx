@@ -10,6 +10,7 @@ import 'react-big-calendar/lib/css/react-big-calendar.css';
 import Header from '../Components/Header';
 import Footer from '../Components/Footer';
 import Role from '@/Components/Role';
+import Swal from 'sweetalert2';
 
 // Define locale for French calendar formatting
 const locales = {
@@ -24,6 +25,39 @@ const localizer = dateFnsLocalizer({
   getDay,
   locales,
 });
+
+const handleEventClick = (event: any) => {
+  Swal.fire({
+    title: 'Confirmer la réservation',
+    html: `
+      <p><strong>${event.title}</strong></p>
+      <p>Début : ${event.start.toLocaleString()}</p>
+      <p>Fin : ${event.end.toLocaleString()}</p>
+    `,
+    icon: 'question',
+    showCancelButton: true,
+    confirmButtonText: 'Réserver',
+    cancelButtonText: 'Annuler',
+  }).then((result) => {
+    if (result.isConfirmed) {
+      // Appel à ton API Laravel pour enregistrer la réservation
+      axios.post('/api/reservations', {
+        room_id: event.room_id, // à condition de l’avoir mis dans `event`
+        start_time: event.start,
+        end_time: event.end,
+        date: event.start.toISOString().split('T')[0],
+      }).then(() => {
+        Swal.fire('Réservé !', 'Votre réservation a été prise en compte.', 'success');
+        // Tu peux aussi rediriger vers /reservations :
+        // window.location.href = '/reservations';
+      }).catch((error) => {
+        Swal.fire('Erreur', 'Impossible de réserver', 'error');
+        console.error(error);
+      });
+    }
+  });
+};
+
 
 const CalendarPage = () => {
   const [events, setEvents] = useState([]);
@@ -48,6 +82,7 @@ const CalendarPage = () => {
             //desc: `${room.description}`, 
             start,
             end,
+            romm_id : room.id
           };
         });
 
@@ -68,6 +103,7 @@ const CalendarPage = () => {
           className="text-white"
           localizer={localizer}
           events={events}
+          onSelectEvent={handleEventClick}
           startAccessor="start"
           endAccessor="end"
           style={{ height: 500 }}
