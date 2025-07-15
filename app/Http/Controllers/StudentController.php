@@ -21,7 +21,7 @@ class StudentController extends Controller
         $status = 'NON_MEMBRE';
         $roleId = null;
 
-        // Exemple d'extraction de rôle depuis les associations OAuth
+        
         if ($currentAssociations != null) {
             foreach ($currentAssociations as $association) {
                 error_log(json_encode($association));
@@ -37,11 +37,11 @@ class StudentController extends Controller
             ['id' => $userDetails['uuid']],
             [
                 'id' => $userDetails['uuid'],
-                'surname' => $userDetails['firstName'], // prénom
-                'name' => $userDetails['lastName'],     // nom
+                'surname' => $userDetails['firstName'], // surname == prénom
+                'name' => $userDetails['lastName'],     // name == nom de famille
                 'email' => $userDetails['email'],
                 'status' => $status, 
-                'role_id' => $roleId,
+                'role_id' => $role,
             ]
         );
 
