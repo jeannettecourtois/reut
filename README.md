@@ -48,6 +48,10 @@ Interested in contributing? Contact us via email or GitLab!
 
 ## 🔧 Setup
 
+### Gitlab 
+
+1. Want to quit the Vim wiew: write ":wq" in terminal (write + quit)
+
 ### ⚙️ Backend
 
 ```bash
@@ -82,6 +86,10 @@ php artisan migrate:fresh && php artisan db:seed
 npm install
 npm run dev
 ```
+
+1. We use the 3rd version of tailwindcss for this project: 3.4.17. 
+
+2. 
 
 ## 📂 Use Case Diagram
 
