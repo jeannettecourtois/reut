@@ -19,6 +19,13 @@ class ReservationController extends Controller
             'date' => $request->date,
             'start_time' => $request->start_time,
             'end_time' => $request->end_time,
+            'student_id' => $request->student_id,
+            'room_id' => $request->room_id,
+            'recurrence' => $request->recurrence ?? 'none',
+            'status' => $request->status ?? 'pending',
+            'open_to_others' => $request->open_to_others ?? false,
+            'association_id' => $request->association_id,
+            
         ]);
 
         return response()->json($reservation, 201);
