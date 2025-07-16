@@ -17,16 +17,10 @@ class DatabaseSeeder extends Seeder
 
         User::factory()->create([
             'name' => 'Test User',
-            'email' => 'test23@example.com',
+            'email' => 'test24@example.com',
         ]);
 
         $this->call(RoomSeeder::class);
-        $this->call([
-            RoleSeeder::class,
-        AssociationSeeder::class,
-        StudentSeeder::class
-    ]);
-    $this->call(ReservationSeeder::class);
 
 
     }

@@ -126,6 +126,9 @@ npm run dev
 
 ![alt text](mcd-1.png)
 
+- Link to your database: http://localhost/phpmyadmin
+
+
 ## 🔑 OAuth Setup
 
 To enable OAuth login:
