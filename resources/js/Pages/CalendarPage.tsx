@@ -28,6 +28,26 @@ const localizer = dateFnsLocalizer({
 });
 
 const CalendarPage = () => {
+
+    //function that transforms days into a format compatible with the calendar
+
+    function getNextDayforDay(dayName:string) {
+        const dayMap = {
+            'Sunday': 0,
+            'Monday': 1,
+            'Tuesday': 2,
+            'Wednesday': 3,
+            'Thursday': 4,
+            'Friday': 5,
+            'Saturday': 6,
+        }
+        const today = new Date();
+        const todayDay = today.getDay(); // 0, 1, ..., 6
+        const dayToAdd = (dayMap[dayName] - todayDay + 7) % 7; // Calculate days to add
+        const nextDay = new Date(today);//a copy of today
+        nextDay.setDate(today.getDate() + dayToAdd); //we get the next Day 
+        return dayToAdd == 0 ? today : nextDay; // If today is the day, return today, else return the next day
+    }
     type AuthUser = {
         id?: string;
     };
@@ -53,10 +73,12 @@ const CalendarPage = () => {
                 // Appel à ton API Laravel pour enregistrer la réservation
 
                 console.log("auth.id =", JSON.stringify(auth.id));
+                console.log("event =", event.title);
                 axios
                     .post("http://127.0.0.1:8000/api/reservations", {
                         date: event.start.toISOString().split("T")[0],
                         student_id: auth.id,
+                        description : event.title,
                         room_id: event.room_id,
                         start_time: event.start
                             .toISOString()
@@ -66,6 +88,7 @@ const CalendarPage = () => {
                             .toISOString()
                             .split("T")[1]
                             .slice(0, 8),
+                        
                     })
                     .then(() => {
                         Swal.fire(
@@ -73,8 +96,10 @@ const CalendarPage = () => {
                             "Votre réservation a été prise en compte.",
                             "success"
                         );
-                        // Tu peux aussi rediriger vers /reservations :
-                        // window.location.href = '/reservations';
+                        //Delete the event from the calendar
+                         
+                        setEvents(events.filter((e: any) => e.room_id !== event.room_id));
+
                     })
                     .catch((error) => {
                         Swal.fire("Erreur", "Impossible de réserver", "error");
@@ -83,6 +108,8 @@ const CalendarPage = () => {
             }
         });
     };
+    
+
 
     useEffect(() => {
         // Fetch room data from backend
@@ -95,18 +122,19 @@ const CalendarPage = () => {
                 // Transform each room entry into a calendar event
                 const formattedEvents = data.map((room: any, index: number) => {
                     // Simulate date using index to avoid same-day collisions
+                    const theDay = getNextDayforDay(room.available_day);
+                    const dayString = theDay.toISOString().split("T")[0]; // "2025-07-16"
                     const start = new Date(
-                        `${room.available_day}T${room.available_from}`
+                        `${dayString}T${room.available_from}`
                     );
                     const end = new Date(
-                        `${room.available_day}T${room.available_to}`
+                        `${dayString}T${room.available_to}`
                     );
 
                     end.setHours(end.getHours() + 1); // Fake 1-hour event
 
                     return {
-                        title: `${room.type} Room - ${room.name}`,
-                        //desc: `${room.description}`,
+                        title: `${room.type} Room - ${room.name} - ${room.description}`,
                         start,
                         end,
                         room_id: room.id,
@@ -129,7 +157,7 @@ const CalendarPage = () => {
                 <Calendar
                     className="text-white"
                     localizer={localizer}
-                    events={events}
+                    events={events} //We can see all the events here
                     onSelectEvent={handleEventClick}
                     startAccessor="start"
                     endAccessor="end"

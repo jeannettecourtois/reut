@@ -10,7 +10,7 @@ use App\Models\Student;
 class Reservation extends Model
 {
     //List of culumns 
-    protected $fillable = ['date', 'start_time', 'end_time', 'recurrence', 'status', 'open_to_others', 'student_id', 'room_id', 'association_id'];
+    protected $fillable = ['date', 'start_time', 'end_time', 'recurrence', 'status', 'open_to_others', 'student_id', 'room_id', 'association_id', 'description'];
 
     //1. A reservation belongs to one association
 

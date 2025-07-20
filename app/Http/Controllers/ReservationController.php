@@ -25,6 +25,7 @@ class ReservationController extends Controller
             'status' => $request->status ?? 'pending',
             'open_to_others' => $request->open_to_others ?? false,
             'association_id' => $request->association_id,
+            'description' => $request->description ?? null,
             
         ]);
 

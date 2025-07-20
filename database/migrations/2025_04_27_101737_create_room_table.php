@@ -15,12 +15,10 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->enum('type', ['MDE', 'music', 'danse', 'art']);
-
             $table->text('description')->nullable();
-            $table->date('available_day');
+            $table->enum('available_day', ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'])->default('Monday'); // Default to Monday
             $table->time('available_from')->default('08:00:00');
             $table->time('available_to')->default('22:00:00');
-
             $table->timestamps();
         });
     }

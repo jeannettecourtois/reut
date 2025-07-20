@@ -89,6 +89,14 @@ php artisan migrate --seed
 php artisan migrate:fresh && php artisan db:seed
 ```
 
+Link to database with phpMyAdmin:
+
+- http://localhost/phpmyadmin 
+
+Useful links for PHP: 
+
+- https://tighten.com/insights/10-efficient-and-fun-ways-to-seed-your-database/ 
+
 ### 🖥️ Frontend
 
 ```bash
