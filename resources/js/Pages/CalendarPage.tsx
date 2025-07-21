@@ -18,6 +18,19 @@ const locales = {
     fr: fr,
 };
 
+type EventType = {
+    title: string;
+    start: Date;
+    end: Date;
+    room_id: number; // ou string selon ton backend
+};
+
+type DayName = "Sunday" | "Monday" | "Tuesday" | "Wednesday" | "Thursday" | "Friday" | "Saturday";
+
+
+
+
+
 // Setup localizer for the calendar (date-fns)
 const localizer = dateFnsLocalizer({
     format,
@@ -30,8 +43,8 @@ const localizer = dateFnsLocalizer({
 const CalendarPage = () => {
     //function that transforms days into a format compatible with the calendar
 
-    function getNextDayforDay(dayName: string) {
-        const dayMap = {
+    function getNextDayforDay(dayName: DayName) {
+        const dayMap : Record<DayName, number> = {
             Sunday: 0,
             Monday: 1,
             Tuesday: 2,
@@ -52,9 +65,9 @@ const CalendarPage = () => {
     };
     const { auth } = usePage().props as unknown as { auth: AuthUser };
     //console.log(auth);
-    const [events, setEvents] = useState([]);
+    const [events, setEvents] = useState<EventType[]>([]);
 
-    const handleEventClick = (event: any) => {
+    const handleEventClick = (event: EventType) => {
         Swal.fire({
             title: "Confirmer la réservation ?",
             html: `
@@ -110,11 +123,11 @@ const CalendarPage = () => {
                             )
                             .then(() => {
                                 console.log("Delete successful");
-                                setEvents(
-                                    events.filter(
-                                        (e) => e.room_id !== event.room_id // Filter out the deleted room (frontend)
-                                    )
-                                );
+                                // setEvents(
+                                //     events.filter(
+                                //         (e) => e.room_id !== event.room_id // Filter out the deleted room (frontend)
+                                //     )
+                                // );
                             })
                             .catch((error) => {
                                 console.error("There was an error!", error);

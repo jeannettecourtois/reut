@@ -27,7 +27,12 @@ const Reservation = () =>{
     }, []); //empty array means this effect runs once when the component mounts
     //Problem 
     
-    console.log(reservation);
+    type ReservationType = {
+        start_time: string;
+        end_time: string;
+        status: string;
+        description: string;
+    };
    
     
     return(
@@ -37,7 +42,7 @@ const Reservation = () =>{
             <h1 className="text-white p-5 text-3xl">Mes Réservation</h1>
             <div className="flex flex-column gap-2 p-5">
                 {
-                    reservation.map((res, index) => {
+                    reservation.map((res: ReservationType, index) => {
                         return(
                             <details className='bg-pink-2 p-2 text-black rounded-lg'>
                             <summary>Reservation {index + 1}</summary>
