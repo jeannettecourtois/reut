@@ -33,17 +33,18 @@ const Reservation = () =>{
         
         <>
         <section className="flex flex-column gap-1 p-5 justify-center items-center">
-            <h1 className="text-white p-5">Mes Réservation</h1>
+            <h1 className="text-white p-5 text-3xl">Mes Réservation</h1>
             <div className="flex flex-column gap-2 p-5">
                 {
                     reservation.map((res, index) => {
                         return(
-                            <div className='bg-pink-2 p-2 text-black rounded-lg'>
-                            <p>Reservation {index + 1}</p>
+                            <details className='bg-pink-2 p-2 text-black rounded-lg'>
+                            <summary>Reservation {index + 1}</summary>
                             <p>Heure du début {res.start_time}</p>
                             <p>Heure du début {res.end_time}</p>
-                            <p>{res.description}</p>
-                            </div>
+                            <p>Statut: {res.status}</p>
+                            <summary>{res.description}</summary>
+                            </details>
                         );
                     })
                 }

@@ -22,5 +22,11 @@ class RoomController extends Controller
 
         return response()->json($rooms);
     }
+    public function destroy($id)
+    {
+        $room = Room::findorFail($id);
+        $room->delete();
+        return response()->json(['message' => 'Room deleted successfully']);
+    }
     
 }

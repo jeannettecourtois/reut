@@ -29,4 +29,4 @@ Route::post('/reservations', [ReservationController::class, 'store']);
 
 Route::get('/rooms', [RoomController::class, 'index']);
 Route::post('/rooms', [RoomController::class, 'store']);
-
+Route::delete('/rooms/{id}', [RoomController::class, 'destroy']);

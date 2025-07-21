@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { use, useEffect, useState } from "react";
 import { Calendar, dateFnsLocalizer } from "react-big-calendar";
 import format from "date-fns/format";
 import parse from "date-fns/parse";
@@ -28,24 +28,23 @@ const localizer = dateFnsLocalizer({
 });
 
 const CalendarPage = () => {
-
     //function that transforms days into a format compatible with the calendar
 
-    function getNextDayforDay(dayName:string) {
+    function getNextDayforDay(dayName: string) {
         const dayMap = {
-            'Sunday': 0,
-            'Monday': 1,
-            'Tuesday': 2,
-            'Wednesday': 3,
-            'Thursday': 4,
-            'Friday': 5,
-            'Saturday': 6,
-        }
+            Sunday: 0,
+            Monday: 1,
+            Tuesday: 2,
+            Wednesday: 3,
+            Thursday: 4,
+            Friday: 5,
+            Saturday: 6,
+        };
         const today = new Date();
         const todayDay = today.getDay(); // 0, 1, ..., 6
         const dayToAdd = (dayMap[dayName] - todayDay + 7) % 7; // Calculate days to add
-        const nextDay = new Date(today);//a copy of today
-        nextDay.setDate(today.getDate() + dayToAdd); //we get the next Day 
+        const nextDay = new Date(today); //a copy of today
+        nextDay.setDate(today.getDate() + dayToAdd); //we get the next Day
         return dayToAdd == 0 ? today : nextDay; // If today is the day, return today, else return the next day
     }
     type AuthUser = {
@@ -78,7 +77,7 @@ const CalendarPage = () => {
                     .post("http://127.0.0.1:8000/api/reservations", {
                         date: event.start.toISOString().split("T")[0],
                         student_id: auth.id,
-                        description : event.title,
+                        description: event.title,
                         room_id: event.room_id,
                         start_time: event.start
                             .toISOString()
@@ -88,7 +87,6 @@ const CalendarPage = () => {
                             .toISOString()
                             .split("T")[1]
                             .slice(0, 8),
-                        
                     })
                     .then(() => {
                         Swal.fire(
@@ -97,9 +95,32 @@ const CalendarPage = () => {
                             "success"
                         );
                         //Delete the event from the calendar
-                         
-                        setEvents(events.filter((e: any) => e.room_id !== event.room_id));
+                        //Delete the room from the database
+                        //     setEvents(events.filter((e: any) =>
+                        //         e.room_id !== event.room_id
 
+                        // ));
+
+                        // DELETE request using axios with error handling
+                        //Remember to always check the API file and controller
+                        axios
+                            .delete(
+                                "http://127.0.0.1:8000/api/rooms/" +
+                                    event.room_id
+                            )
+                            .then(() => {
+                                console.log("Delete successful");
+                                setEvents(
+                                    events.filter(
+                                        (e) => e.room_id !== event.room_id // Filter out the deleted room (frontend)
+                                    )
+                                );
+                            })
+                            .catch((error) => {
+                                console.error("There was an error!", error);
+                            });
+
+                        
                     })
                     .catch((error) => {
                         Swal.fire("Erreur", "Impossible de réserver", "error");
@@ -108,8 +129,6 @@ const CalendarPage = () => {
             }
         });
     };
-    
-
 
     useEffect(() => {
         // Fetch room data from backend
@@ -127,9 +146,7 @@ const CalendarPage = () => {
                     const start = new Date(
                         `${dayString}T${room.available_from}`
                     );
-                    const end = new Date(
-                        `${dayString}T${room.available_to}`
-                    );
+                    const end = new Date(`${dayString}T${room.available_to}`);
 
                     end.setHours(end.getHours() + 1); // Fake 1-hour event
 
