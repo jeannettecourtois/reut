@@ -26,11 +26,14 @@ type EventType = {
     is_available?: boolean; // Optional, used to track availability
 };
 
-type DayName = "Sunday" | "Monday" | "Tuesday" | "Wednesday" | "Thursday" | "Friday" | "Saturday";
-
-
-
-
+type DayName =
+    | "Sunday"
+    | "Monday"
+    | "Tuesday"
+    | "Wednesday"
+    | "Thursday"
+    | "Friday"
+    | "Saturday";
 
 // Setup localizer for the calendar (date-fns)
 const localizer = dateFnsLocalizer({
@@ -45,7 +48,7 @@ const CalendarPage = () => {
     //function that transforms days into a format compatible with the calendar
 
     function getNextDayforDay(dayName: DayName) {
-        const dayMap : Record<DayName, number> = {
+        const dayMap: Record<DayName, number> = {
             Sunday: 0,
             Monday: 1,
             Tuesday: 2,
@@ -109,14 +112,29 @@ const CalendarPage = () => {
                             "success"
                         );
                         //Delete the event from the calendar
-                        
-                        axios.patch("http://127.0.0.1:8000/api/rooms/" + event.room_id).then(() =>{
-                            event.is_available = false; // Mark the room as unavailable
-                        }).catch((error) => {
-                            console.error("Error updating room availability:", error);
-                        });
 
-                        
+                        axios
+                            .patch(
+                                "http://127.0.0.1:8000/api/rooms/" +
+                                    event.room_id,
+                                {
+                                    is_available: false, // <-- c’est ça qu’il manquait !
+                                }
+                            )
+                            .then(() => {
+                                // On met à jour localement l’état du calendrier
+                                setEvents((prevEvents) =>
+                                    prevEvents.filter(
+                                        (e) => e.room_id !== event.room_id
+                                    )
+                                );
+                            })
+                            .catch((error) => {
+                                console.error(
+                                    "Error updating room availability:",
+                                    error
+                                );
+                            });
                     })
                     .catch((error) => {
                         Swal.fire("Erreur", "Impossible de réserver", "error");
@@ -131,7 +149,9 @@ const CalendarPage = () => {
         axios
             .get("http://127.0.0.1:8000/api/rooms")
             .then((response) => {
-                const data = response.data.filter((room: any) => room.is_available); // Filter rooms that are available
+                const data = response.data.filter(
+                    (room: any) => room.is_available
+                ); // Filter rooms that are available
                 //console.log
                 console.log("API response:", data);
                 const now = new Date();
