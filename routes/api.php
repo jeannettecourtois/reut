@@ -29,4 +29,7 @@ Route::post('/reservations', [ReservationController::class, 'store']);
 
 Route::get('/rooms', [RoomController::class, 'index']);
 Route::post('/rooms', [RoomController::class, 'store']);
-Route::delete('/rooms/{id}', [RoomController::class, 'destroy']);
+Route::delete('/rooms/{id}', [RoomController::class, 'destroy']); //Do not forget to add further requests for axios using
+// Dans routes/api.php
+Route::patch('/rooms/{id}', [RoomController::class, 'update']); // Update room availability
+

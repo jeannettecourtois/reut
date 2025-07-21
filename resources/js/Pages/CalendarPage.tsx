@@ -23,6 +23,7 @@ type EventType = {
     start: Date;
     end: Date;
     room_id: number; // ou string selon ton backend
+    is_available?: boolean; // Optional, used to track availability
 };
 
 type DayName = "Sunday" | "Monday" | "Tuesday" | "Wednesday" | "Thursday" | "Friday" | "Saturday";
@@ -108,30 +109,12 @@ const CalendarPage = () => {
                             "success"
                         );
                         //Delete the event from the calendar
-                        //Delete the room from the database
-                        //     setEvents(events.filter((e: any) =>
-                        //         e.room_id !== event.room_id
-
-                        // ));
-
-                        // DELETE request using axios with error handling
-                        //Remember to always check the API file and controller
-                        axios
-                            .delete(
-                                "http://127.0.0.1:8000/api/rooms/" +
-                                    event.room_id
-                            )
-                            .then(() => {
-                                console.log("Delete successful");
-                                // setEvents(
-                                //     events.filter(
-                                //         (e) => e.room_id !== event.room_id // Filter out the deleted room (frontend)
-                                //     )
-                                // );
-                            })
-                            .catch((error) => {
-                                console.error("There was an error!", error);
-                            });
+                        
+                        axios.patch("http://127.0.0.1:8000/api/rooms/" + event.room_id).then(() =>{
+                            event.is_available = false; // Mark the room as unavailable
+                        }).catch((error) => {
+                            console.error("Error updating room availability:", error);
+                        });
 
                         
                     })
@@ -148,7 +131,9 @@ const CalendarPage = () => {
         axios
             .get("http://127.0.0.1:8000/api/rooms")
             .then((response) => {
-                const data = response.data;
+                const data = response.data.filter((room: any) => room.is_available); // Filter rooms that are available
+                //console.log
+                console.log("API response:", data);
                 const now = new Date();
 
                 // Transform each room entry into a calendar event

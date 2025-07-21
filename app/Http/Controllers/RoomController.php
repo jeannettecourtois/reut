@@ -28,5 +28,18 @@ class RoomController extends Controller
         $room->delete();
         return response()->json(['message' => 'Room deleted successfully']);
     }
+
+    public function update(Request $request, $id)
+{
+    $room = Room::findOrFail($id);
+
+    if ($request->has('is_available')) {
+        $room->is_available = $request->input('is_available');
+    }
+
+    $room->save();
+
+    return response()->json(['message' => 'Room availability updated']);
+}
     
 }

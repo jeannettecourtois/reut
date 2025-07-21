@@ -10,7 +10,7 @@ class Room extends Model
 {
     use HasFactory;
     //List of columns 
-    protected $fillable = ['name', 'type', 'description', 'available_day', 'available_from', 'available_to'];
+    protected $fillable = ['name', 'type', 'description', 'available_day', 'available_from', 'available_to', 'is_available'];
 
     //Relations 
 
