@@ -29,6 +29,10 @@ Route::get('/legal-notice', function() {
     return Inertia::render('LegalPage');
 });
 
+Route::get('/sitemap', function() {
+    return Inertia::render('MapPage');
+});
+
 
 //seeders
 Route::get('/rooms', [RoomController::class, 'index']);
