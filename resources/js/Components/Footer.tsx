@@ -62,7 +62,7 @@ const Footer = () => {
                 <i className="bi bi-diagram-3" />
                 <span>Sitemap</span>
               </a>
-              <a href="#" className="flex items-center gap-2 hover:text-purple-400 hover:underline">
+              <a href="/legal-notice" className="flex items-center gap-2 hover:text-purple-400 hover:underline">
                 <i className="bi bi-list-check" />
                 <span>Mentions Légales</span>
               </a>
