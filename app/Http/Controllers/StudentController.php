@@ -18,7 +18,7 @@ class StudentController extends Controller
      */
     public function createOrUpdateUser($userDetails, $currentAssociations)
     {
-        $status = 'NON_MEMBRE';
+        $status = 'NON_MEMBER';
         $roleId = null;
 
         
