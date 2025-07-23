@@ -31,6 +31,12 @@ class ReservationController extends Controller
 
         return response()->json($reservation, 201);
     }
+    public function destroy($id)
+    {
+        $reservation = Reservation::findorFail($id);
+        $reservation->delete();
+        return response()->json(['message' => 'Reservation deleted successfully']);
+    }
 }
 
 

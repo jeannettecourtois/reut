@@ -25,7 +25,7 @@ Route::post('/associations', [AssociationController::class, 'store']);
 
 Route::get('/reservations', [ReservationController::class, 'index']);
 Route::post('/reservations', [ReservationController::class, 'store']);
-
+Route::delete('/reservations/{id}', [ReservationController::class, 'destroy']); // Delete reservation
 
 Route::get('/rooms', [RoomController::class, 'index']);
 Route::post('/rooms', [RoomController::class, 'store']);
