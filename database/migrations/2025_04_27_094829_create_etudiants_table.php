@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('name'); // nom de famille
             $table->string('surname'); // prénom
             $table->string('email')->unique();
-            $table->enum('status', ['NON_MEMBRE', 'MEMBRE', 'PRESIDENT', 'PAE', 'POLES', 'BDE'])->default('NON_MEMBRE');
+            $table->enum('status', ['NON_MEMBER', 'MEMBER', 'PRESIDENT', 'PAE', 'POLES', 'BDE', 'VICE_PRESIDENT'])->default('NON_MEMBER');
             $table->foreignId('role_id')->nullable()->constrained('roles')->onDelete('set null');
             $table->boolean('dark_theme')->default(false);
             $table->string('language')->default('fr');

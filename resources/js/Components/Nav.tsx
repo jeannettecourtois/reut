@@ -11,7 +11,7 @@ const NavLinks = () => {
                 <i className="bi bi-book"></i>
             </div>
             <div>
-                <Link href="#">Partie administrateur</Link>
+                <Link href="/admin">Partie administrateur</Link>
             </div>
             <div>
               <Link href="/auth/logout">Se déconnecter</Link>

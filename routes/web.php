@@ -33,6 +33,10 @@ Route::get('/sitemap', function() {
     return Inertia::render('MapPage');
 });
 
+Route::get('/admin', function() {
+    return Inertia::render('AdministratorPage');
+});
+
 
 //seeders
 Route::get('/rooms', [RoomController::class, 'index']);
