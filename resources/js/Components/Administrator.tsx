@@ -1,6 +1,7 @@
 import axios from "axios";
 import { usePage } from "@inertiajs/react";
 import React, { useState } from "react";
+import { useEffect } from "react";
 const Administrator = () => {
     const [status, setStatus] = useState("");
     const [association, setAssociation] = useState("");
@@ -10,6 +11,16 @@ const Administrator = () => {
         status?: string;
     };
     const { auth } = usePage().props as unknown as { auth: AuthUser };
+
+    useEffect(() =>{
+        axios.get("http://127.0.0.1:8000/api/associations").then((response) =>{
+            const associations = response.data;
+            // Do something with the associations if needed
+            console.log(associations);
+        }).catch((error) =>{
+            console.error("Error: ", error);
+        })
+    })
 
     if (
         auth.status === "PRESIDENT" ||
@@ -102,9 +113,9 @@ const Administrator = () => {
                                     -- Sélectionnez une association --
                                 </option>
                                 <option value="BDE">BDE</option>
-                                <option value="PAE">PAE</option>
                             </select>
                         </div>
+                        <button>Faire demande</button>
                     </form>
                 </div>
             </div>
