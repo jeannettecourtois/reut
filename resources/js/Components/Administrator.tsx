@@ -24,7 +24,8 @@ const Administrator = () => {
         );
     } else {
         return (
-            <div className="flex flex-column p-5 w-65 justify-center items-center bg-pink-1 m-5  rounded-lg">
+            <div className="flex justify-center items-center min-h-screen">
+            <div className="flex flex-col justify-center items-center bg-pink-1 m-5 p-3 rounded-lg max-w-xl w-full">
                 <h1 className="text-2xl text-white font-bold">
                     Devenir administrateur?
                 </h1>
@@ -106,6 +107,7 @@ const Administrator = () => {
                         </div>
                     </form>
                 </div>
+            </div>
             </div>
         );
     }
