@@ -16,8 +16,7 @@ const Map = () => {
                         <a href="/legal-notice"><li>Mentions légales</li></a>
                         <a href="/privacy-policies"><li>Politique de confidentialité</li></a>
                         <a href="/sitemap"><li>Plan du site XML</li></a>
-                        <a href="#"><li>Partie Administrateur</li></a>
-                        <a href="#"><li>Demande pour devenir administrateur</li></a>
+                        <a href="/admin"><li>Partie Administrateur</li></a>
                     </ul>
                 </section>
             </main>
