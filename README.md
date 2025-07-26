@@ -89,6 +89,14 @@ php artisan migrate --seed
 php artisan migrate:fresh && php artisan db:seed
 ```
 
+* New command for rooms insertion:
+
+```bash 
+php artisan app:refresh-rooms
+```
+
+- How to create your own command? Check the following tutorial: https://www.youtube.com/watch?v=Cf_bH-yy50I&t=247s
+
 Link to database with phpMyAdmin:
 
 - http://localhost/phpmyadmin 
@@ -107,6 +115,7 @@ npm run dev
 1. We use the 3rd version of tailwindcss for this project: 3.4.17. 
 
 2. Other tools: 
+
 - Sweetalert2
 
 ## 📂 Use Case Diagram
@@ -132,7 +141,7 @@ npm run dev
 
 ## 🖁️ Database Schema
 
-![alt text](mcd-1.png)
+![alt text](mcd-2.png)
 
 - Link to your database: http://localhost/phpmyadmin
 
@@ -148,7 +157,7 @@ To enable OAuth login:
 ```env
 OAUTH_CLIENT_ID=...
 OAUTH_CLIENT_SECRET=...
-OAUTH_REDIRECT_URI=http://localhost:8000/auth/callback
+OAUTH_REDIRECT_URI=http://127.0.0.1:8000/auth/callback
 ```
 
 4. Update `config/services.php` accordingly
