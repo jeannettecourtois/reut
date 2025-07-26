@@ -103,6 +103,8 @@ php artisan make:controller NameController
 php artisan migrate --seed
 ```
 
+* To solve errors go to: storage/logs/laravel.log
+
 * If needed:
 
 ```bash

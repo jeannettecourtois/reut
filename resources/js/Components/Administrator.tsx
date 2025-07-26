@@ -2,25 +2,67 @@ import axios from "axios";
 import { usePage } from "@inertiajs/react";
 import React, { useState } from "react";
 import { useEffect } from "react";
+import Swal from 'sweetalert2'; //for alert dialogs
 const Administrator = () => {
     const [status, setStatus] = useState("");
-    const [association, setAssociation] = useState("");
-
+    const [associations, setAssociations] = useState<Associations>([]);
+    const [association, setAssociation] = useState(0);
+    
     type AuthUser = {
         id?: string;
         status?: string;
     };
     const { auth } = usePage().props as unknown as { auth: AuthUser };
-
+    type Associations = {
+        id: number;
+        name: string;
+    }[];
+    console.log(auth.id);
     useEffect(() =>{
         axios.get("http://127.0.0.1:8000/api/associations").then((response) =>{
             const associations = response.data;
             // Do something with the associations if needed
+           setAssociations(associations);
             console.log(associations);
         }).catch((error) =>{
             console.error("Error: ", error);
         })
-    })
+    }, []);
+
+    //handle form submission
+    const submitRequest = () => {
+        
+                Swal.fire({
+                    title: "Soumettre demande ?",
+                    text: "Êtes-vous de vouloir soumettre votre demande ?",
+                    icon: "warning",
+                    showCancelButton: true,
+                    confirmButtonText: "Soumettre demande",
+                    cancelButtonText: "Soumettre",
+                }).then((result) => {
+                    if (result.isConfirmed){
+                        
+                            
+                            axios.post("http://127.0.0.1:8000/api/admin-requests", {
+                                status_requested : status, 
+                                student_id: auth.id,
+                                association_id: association,
+                                note : `Demande pour devenir ${status}`
+                            }).then(() =>{
+                                Swal.fire(
+                                                        "Demande soumise avec succès !",
+                                                        "Votre demande a été envoyée.",
+                                                        "success"
+                                                    );
+                            }).catch((error) => {
+                            Swal.fire("Erreur", "Impossible d'envoyer votre demande", "error");
+                            console.error("Error sending request:", error);
+                        })
+                    }
+                });
+                        
+                    };
+    
 
     if (
         auth.status === "PRESIDENT" ||
@@ -106,17 +148,24 @@ const Administrator = () => {
                             </label>
                             <select
                                 className="p-2 rounded-lg"
-                                value={association}
-                                onChange={(e) => setAssociation(e.target.value)}
+                                value = {association}
+                                onChange={(e) => setAssociation(Number(e.target.value))}
                             >
+
                                 <option value="">
                                     -- Sélectionnez une association --
                                 </option>
-                                <option value="BDE">BDE</option>
+                                
+                                {
+                                    associations.map((a:any) => {
+                                        return <option key={a.id} value = {a.id}>{a.name}</option>
+                                    })
+                                }
                             </select>
                         </div>
-                        <button>Faire demande</button>
+                        
                     </form>
+                    <button onClick={() => {submitRequest()}} className = "text-white p-2  m-2 rounded-full bg-pink-2">Faire demande</button>
                 </div>
             </div>
             </div>
