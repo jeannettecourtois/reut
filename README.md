@@ -76,6 +76,26 @@ If MYSQL shutdown unexpectedly in XAMPP:
 
 ### 🗃️ Database
 
+* Main command in Laravel :
+
+- Generating migrations: 
+
+```bash 
+php artisan make:migration create_name_table
+```
+
+- Generating models: 
+
+```bash 
+php artisan make:model <ModelName>
+```
+
+- Generating controllers: 
+
+```bash 
+php artisan make:controller NameController
+```
+
 * Configure DB credentials in `.env`
 * Create the schema:
 
@@ -141,7 +161,7 @@ npm run dev
 
 ## 🖁️ Database Schema
 
-![alt text](mcd-2.png)
+
 
 - Link to your database: http://localhost/phpmyadmin
 
