@@ -8,6 +8,7 @@ const Administrator = () => {
     const [associations, setAssociations] = useState<Associations>([]);
     const [association, setAssociation] = useState(0);
     const [reservations, setReservations] = useState([]);
+    const [requests, setRequests] = useState([]);
 
     type AuthUser = {
         id?: string;
@@ -166,6 +167,104 @@ const Administrator = () => {
             }
         });
     };
+    useEffect(() => {
+        axios
+            .get("http://127.0.0.1:8000/api/admin-requests")
+            .then((response) => {
+                const requests = response.data;
+                console.log("Requests:", requests);
+                setRequests(requests);
+            })
+            .catch((error) => {
+                console.error("Error fetching admin requests:", error);
+            });
+    }, []);
+    const acceptAdminRequest = (request: any) => {
+        Swal.fire({
+            title: "Accepter la demande ?",
+            text: "Êtes-vous sûr de vouloir accepter cette demande ?",
+            icon: "question",
+            showCancelButton: true,
+            confirmButtonText: "Accepter",
+            cancelButtonText: "Annuler",
+        }).then((result) => {
+            if (result.isConfirmed) {
+                axios
+                    .patch(
+                        `http://127.0.0.1:8000/api/admin-requests/${request.id}`,
+                        {
+                            status: "ACCEPTED",
+                        }
+                    )
+                    .then(() => {
+                        // ensuite on met à jour le statut de l’étudiant
+                        return axios.patch(
+                            `http://127.0.0.1:8000/api/students/${request.student_id}`,
+                            {
+                                status: request.status_requested,
+                            }
+                        );
+                    })
+                    .then(() => {
+                        Swal.fire(
+                            "Succès",
+                            "La demande a été acceptée",
+                            "success"
+                        );
+                        setRequests((prev) =>
+                            prev.filter((r: any) => r.id !== request.id)
+                        );
+                    })
+                    .catch((error) => {
+                        Swal.fire(
+                            "Erreur",
+                            "Impossible d'accepter la demande",
+                            "error"
+                        );
+                        console.error("Error accepting admin request:", error);
+                    });
+            }
+        });
+    };
+
+    const rejectAdminRequest = (request: any) => {
+        Swal.fire({
+            title: "Rejeter la demande ?",
+            text: "Êtes-vous sûr de vouloir rejeter cette demande ?",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonText: "Rejeter",
+            cancelButtonText: "Annuler",
+        }).then((result) => {
+            if (result.isConfirmed) {
+                axios
+                    .patch(
+                        `http://127.0.0.1:8000/api/admin-requests/${request.id}`,
+                        {
+                            status: "REJECTED",
+                        }
+                    )
+                    .then(() => {
+                        Swal.fire(
+                            "Rejetée",
+                            "La demande a été rejetée.",
+                            "success"
+                        );
+                        setRequests((prev) =>
+                            prev.filter((r: any) => r.id !== request.id)
+                        );
+                    })
+                    .catch((error) => {
+                        Swal.fire(
+                            "Erreur",
+                            "Impossible de rejeter la demande",
+                            "error"
+                        );
+                        console.error("Error rejecting admin request:", error);
+                    });
+            }
+        });
+    };
 
     if (
         auth.status === "PRESIDENT" ||
@@ -178,7 +277,7 @@ const Administrator = () => {
                 <div className="flex flex-column bg-pink-2 m-3 gap-4 justify-center items-center rounded-lg text-white">
                     <h1 className="text-3xl">Bienvenue Administrateur</h1>
 
-                    <p>
+                    <p className="font-semibold text-xl">
                         Accepter ou refuser les demandes de réservation de salle
                     </p>
                     {reservations
@@ -193,19 +292,13 @@ const Administrator = () => {
                                     key={res.id}
                                     className="flex m-2 gap-3 p-3 bg-gray-800 rounded-lg"
                                 >
-                                    <p>
-                                        <strong>Réservation ID:</strong>{" "}
-                                        {res.id}
-                                    </p>
+                                    
                                     <p>
                                         <strong>Étudiant:</strong>{" "}
-                                        {res.student?.first_name}{" "}
-                                        {res.student?.last_name}
+                                        {res.student.surname} {res.student.name}
                                     </p>
 
-                                    <p>
-                                        <strong>Salle:</strong> {res.room_id}
-                                    </p>
+                                    
                                     <p>
                                         <strong>Description:</strong>{" "}
                                         {res.description}
@@ -229,6 +322,52 @@ const Administrator = () => {
                                         className="bg-red-500 text-white p-2 rounded"
                                     >
                                         Annuler Réservation
+                                    </button>
+                                </div>
+                            );
+                        })}
+                    <p className="font-semibold text-xl">
+                        Demandes pour devenir administrateur ou membre d'une
+                        association
+                    </p>
+                    {requests
+                        .filter(
+                            (request: any) =>
+                                request.status !== "ACCEPTED" &&
+                                request.status !== "REJECTED"
+                        )
+                        .map((request: any) => {
+                            return (
+                                <div
+                                    key={request.id}
+                                    className="flex m-2 gap-3 p-3 bg-gray-800 rounded-lg"
+                                >
+                                    
+                                    <p>
+                                        <strong>Étudiant:</strong>{" "}
+                                        {request.student?.surname}{" "}
+                                        {request.student?.name}
+                                    </p>
+
+                                    <p>
+                                        <strong>Rôle demandé:</strong>{" "}
+                                        {request.status_requested}
+                                    </p>
+                                    <button
+                                        onClick={() =>
+                                            acceptAdminRequest(request)
+                                        }
+                                        className="bg-green-500 text-white p-2 rounded"
+                                    >
+                                        Accepter
+                                    </button>
+                                    <button
+                                        onClick={() =>
+                                            rejectAdminRequest(request)
+                                        }
+                                        className="bg-red-500 text-white p-2 rounded"
+                                    >
+                                        Rejeter
                                     </button>
                                 </div>
                             );

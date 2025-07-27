@@ -31,7 +31,7 @@ Route::patch('/reservations/{id}', [ReservationController::class, 'update']);
 
 Route::get('/admin-requests', [AdminRequestController::class, 'index']);
 Route::post('/admin-requests', [AdminRequestController::class, 'store']);
-
+Route::patch('/admin-requests/{id}', [AdminRequestController::class, 'update']);
 
 Route::get('/rooms', [RoomController::class, 'index']);
 Route::post('/rooms', [RoomController::class, 'store']);

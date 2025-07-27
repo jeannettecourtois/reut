@@ -10,7 +10,7 @@ class ReservationController extends Controller
 {
     // getting all the reservations json format
     public function index() {
-        $reservations = Reservation::all();
+        $reservations = Reservation::with('student')->get();
         return response()->json($reservations);
     }
 

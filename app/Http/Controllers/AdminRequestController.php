@@ -12,8 +12,8 @@ class AdminRequestController extends Controller
     //getting all admin requests
     public function index()
     {
-        $adminRequests = AdminRequest::all();
-        return response()->json($adminRequests);
+        $requests = AdminRequest::with('student')->get(); 
+        return response()->json($requests);
     }
 
     //showing a specific admin request
@@ -40,6 +40,12 @@ class AdminRequestController extends Controller
 
         return response()->json($adminRequest, 201);
 
+    }
+    public function update(Request $request, $id)
+    {
+        $adminRequest = AdminRequest::findOrFail($id);
+        $adminRequest->update($request->all());
+        return response()->json($adminRequest);
     }
 
 }
