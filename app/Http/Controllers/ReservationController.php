@@ -37,6 +37,12 @@ class ReservationController extends Controller
         $reservation->delete();
         return response()->json(['message' => 'Reservation deleted successfully']);
     }
+    public function update(Request $request, $id)
+    {
+        $reservation = Reservation::findOrFail($id);
+        $reservation->update($request->all());
+        return response()->json($reservation);
+    }
 }
 
 

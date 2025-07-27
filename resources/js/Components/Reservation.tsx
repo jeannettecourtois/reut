@@ -81,9 +81,9 @@ const Reservation = () =>{
     return(
         
         <>
-        <section className="flex flex-column gap-2 p-5 justify-center items-center">
+        <section className="flex flex-column p-5 justify-center items-center">
             <h1 className="text-white p-5 text-3xl">Mes Réservation</h1>
-            <div className="flex items-center justify-center gap-3 p-5">
+            <div className="flex flex-column items-center justify-center gap-1 p-5">
                 {
                     reservation.map((res: ReservationType, index) => {
                         return(

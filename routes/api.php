@@ -27,6 +27,7 @@ Route::post('/associations', [AssociationController::class, 'store']);
 Route::get('/reservations', [ReservationController::class, 'index']);
 Route::post('/reservations', [ReservationController::class, 'store']);
 Route::delete('/reservations/{id}', [ReservationController::class, 'destroy']); // Delete reservation
+Route::patch('/reservations/{id}', [ReservationController::class, 'update']);
 
 Route::get('/admin-requests', [AdminRequestController::class, 'index']);
 Route::post('/admin-requests', [AdminRequestController::class, 'store']);

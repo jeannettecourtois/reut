@@ -7,8 +7,9 @@ type AuthUser = {
 
 const statusLabels = {
   NON_MEMBER: "Non membre d'une association",
-  MEMBRE: "Membre d'une association",
+  MEMBER: "Membre d'une association",
   PRESIDENT: "Président",
+  VICE_PRESIDENT: "Vice-président",
   PAE: "Responsable PAE",
   POLES: "Membre des pôles",
   BDE: "Membre du BDE",
@@ -20,7 +21,7 @@ const Role = () => {
   return (
     <div>
       <p className="text-white">
-        Statut: {statusLabels[auth.status ?? "NON_MEMBER"] || "Indéfini"}
+        Statut: {statusLabels[auth.status ?? "NON_MEMBER"] || "Indéfini" }
       </p>
     </div>
   );

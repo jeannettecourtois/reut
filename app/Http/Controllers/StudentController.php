@@ -18,7 +18,7 @@ class StudentController extends Controller
      */
     public function createOrUpdateUser($userDetails, $currentAssociations)
     {
-        $status = 'NON_MEMBER';
+        //$status = 'NON_MEMBER';
         $roleId = null;
 
         
@@ -40,7 +40,7 @@ class StudentController extends Controller
                 'surname' => $userDetails['firstName'], // surname == prénom
                 'name' => $userDetails['lastName'],     // name == nom de famille
                 'email' => $userDetails['email'],
-                'status' => $status, 
+                //'status' => $status, 
                 'role_id' => $roleId,
             ]
         );
