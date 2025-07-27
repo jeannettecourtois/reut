@@ -175,7 +175,7 @@ const Administrator = () => {
     ) {
         return (
             <>
-                <div className="flex flex-column gap-4 justify-center items-center text-white">
+                <div className="flex flex-column bg-pink-2 m-3 gap-4 justify-center items-center rounded-lg text-white">
                     <h1 className="text-3xl">Bienvenue Administrateur</h1>
 
                     <p>
