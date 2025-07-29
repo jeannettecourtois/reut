@@ -193,7 +193,7 @@ const Administrator = () => {
                     .patch(
                         `http://127.0.0.1:8000/api/admin-requests/${request.id}`,
                         {
-                            status: "ACCEPTED",
+                            decision: "ACCEPTED",
                         }
                     )
                     .then(() => {
@@ -241,7 +241,7 @@ const Administrator = () => {
                     .patch(
                         `http://127.0.0.1:8000/api/admin-requests/${request.id}`,
                         {
-                            status: "REJECTED",
+                            decision: "REJECTED",
                         }
                     )
                     .then(() => {
@@ -350,8 +350,8 @@ const Administrator = () => {
                     {requests
                         .filter(
                             (request: any) =>
-                                request.status !== "ACCEPTED" &&
-                                request.status !== "REJECTED"
+                                request.decision !== "ACCEPTED" &&
+                                request.decision !== "REJECTED"
                         )
                         .map((request: any) => (
                             <div
