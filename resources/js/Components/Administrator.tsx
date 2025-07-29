@@ -399,7 +399,7 @@ const Administrator = () => {
             <div className="flex justify-center items-center min-h-screen">
                 <div className="flex flex-col justify-center items-center bg-pink-1 m-5 p-3 rounded-lg max-w-xl w-full">
                     <h1 className="text-2xl text-white font-bold">
-                        Devenir administrateur?
+                        Devenir administrateur ou membre d'une asssociation?
                     </h1>
                     <div className="flex flex-column gap-2 p-3">
                         <div>
@@ -458,9 +458,6 @@ const Administrator = () => {
                                         Vice-Président
                                     </option>
                                     <option value="MEMBER">Membre</option>
-                                    <option value="NON_MEMBER">
-                                        Non Membre
-                                    </option>
                                 </select>
                             </div>
                             <div className="input flex flex-column gap-2">
