@@ -20,7 +20,7 @@ const Role = () => {
 
   return (
     <div>
-      <p className="text-white">
+      <p className="text-black">
         Statut: {statusLabels[auth.status ?? "NON_MEMBER"] || "Indéfini" }
       </p>
     </div>

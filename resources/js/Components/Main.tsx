@@ -4,7 +4,7 @@ const Main = () => {
     return (
         <>
             <main className="p-5 flex flex-col gap-4">
-                <section className="bg-pink-4 flex justify-between gap-8 p-3 rounded-md">
+                <section className="bg-gray-1 flex justify-between gap-8 p-3 rounded-md">
                     <img
                         src="/reut.svg"
                         alt="Logo RéUT"
@@ -36,14 +36,14 @@ const Main = () => {
 
                         <div className="flex justify-center p-2">
                           <a href="/auth/login">
-                            <button className="bg-pink-2 text-white px-6 py-2 rounded-full hover:bg-pink-1 transition">
+                            <button className="bg-pink-5 text-white px-6 py-2 rounded-full hover:bg-pink-1 transition">
                                 Connecte-toi pour réserver une salle
                             </button>
                             </a>
                         </div>
                     </div>
                 </section>
-                <section className="bg-pink-4 p-5 rounded-md flex flex-col gap-4">
+                <section className="bg-gray-1 p-5 rounded-md flex flex-col gap-4">
                     <h2 className="font-semibold">Le mot des auteurs</h2>
                     <div className="flex flex-col gap-1">
                         <p>RéUT est une application proposée par le SiMDE.</p>

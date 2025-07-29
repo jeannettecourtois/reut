@@ -2,7 +2,7 @@ const Map = () => {
     return (
         <>
             <main className="p-4">
-                <section className="bg-pink-4 text-black flex flex-col gap-3 p-4 rounded-md">
+                <section className="bg-gray-1 text-black flex flex-col gap-3 p-4 rounded-md">
                     <div>
                     <h1 className="font-bold text-2xl">
                         PLAN DU SITE

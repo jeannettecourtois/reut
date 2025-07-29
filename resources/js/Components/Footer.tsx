@@ -3,15 +3,15 @@ import "bootstrap-icons/font/bootstrap-icons.css";
 
 const Footer = () => {
   return (
-    <footer className="bg-black dark:bg-gray-900 text-gray-950 dark:text-gray-50 border-t border-gray-200 dark:border-gray-700">
+    <footer className="bg-white  text-black  border-t border-gray-1 ">
       <div className="m-auto max-w-6xl py-5 flex flex-col gap-5">
-        <hr className="border-gray-200 dark:border-gray-700 mb-3" />
+        <hr className="border-gray-1 dark:border-gray-1 mb-3" />
 
         <div className="flex flex-wrap justify-around items-start">
           {/* BDE */}
           <div className="flex flex-col items-center justify-start gap-4">
             <h3>
-              <a href="https://assos.utc.fr/assos/bde" target="_blank" rel="noopener noreferrer" className="text-xl font-bold text-pink-1">Le BDE</a>
+              <a href="https://assos.utc.fr/assos/bde" target="_blank" rel="noopener noreferrer" className="text-xl font-bold text-pink-5">Le BDE</a>
             </h3>
             <div className="flex flex-col gap-2">
               <a href="mailto:bde@assos.utc.fr" className="flex items-center gap-2 hover:text-purple-400 hover:underline">
@@ -36,7 +36,7 @@ const Footer = () => {
           {/* SiMDE */}
           <div className="flex flex-col items-center justify-start gap-4">
             <h3>
-              <a href="https://assos.utc.fr/simde/" target="_blank" rel="noopener noreferrer" className="text-xl font-bold text-pink-1">Le SiMDE</a>
+              <a href="https://assos.utc.fr/simde/" target="_blank" rel="noopener noreferrer" className="text-xl font-bold text-pink-5">Le SiMDE</a>
             </h3>
             <div className="flex flex-col gap-2">
               <a href="mailto:simde@assos.utc.fr" className="flex items-center gap-2 hover:text-purple-400 hover:underline">
@@ -56,7 +56,7 @@ const Footer = () => {
 
           {/* RéUT */}
           <div className="flex flex-col items-center justify-start gap-4">
-            <h3 className="text-xl font-bold text-pink-1">RéUT</h3>
+            <h3 className="text-xl font-bold text-pink-5">RéUT</h3>
             <div className="flex flex-col gap-2">
               <a href="/sitemap" className="flex items-center gap-2 hover:text-purple-400 hover:underline">
                 <i className="bi bi-diagram-3" />

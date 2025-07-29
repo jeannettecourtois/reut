@@ -274,90 +274,109 @@ const Administrator = () => {
     ) {
         return (
             <>
-                <div className="flex flex-column bg-pink-2 m-3 gap-4 justify-center items-center rounded-lg text-white">
-                    <h1 className="text-3xl">Bienvenue Administrateur</h1>
+                <div className="flex items-center justify-center">
+                    <h1 className="text-4xl text-black m-5 font-bold">
+                        Partie Administrateur
+                    </h1>
+                </div>
 
-                    <p className="font-semibold text-xl">
-                        Accepter ou refuser les demandes de réservation de salle
-                    </p>
+                <div className="flex flex-col bg-white m-3 p-6 gap-6 justify-center items-center rounded-xl text-white">
+                    <div className="bg-white text-black p-4 rounded-lg w-full text-center">
+                        <p className="mt-2 text-2xl font-medium">
+                            Accepter ou refuser les demandes de réservation de
+                            salle
+                        </p>
+                    </div>
+
                     {reservations
                         .filter(
                             (res: any) =>
                                 res.status !== "confirmed" &&
                                 res.status !== "canceled"
                         )
-                        .map((res: any) => {
-                            return (
-                                <div
-                                    key={res.id}
-                                    className="flex m-2 gap-3 p-3 bg-gray-800 rounded-lg"
-                                >
-                                    
-                                    <p>
-                                        <strong>Étudiant:</strong>{" "}
-                                        {res.student.surname} {res.student.name}
-                                    </p>
-
-                                    
-                                    <p>
-                                        <strong>Description:</strong>{" "}
-                                        {res.description}
-                                    </p>
-                                    <p>
-                                        <strong>Heure de début:</strong>{" "}
-                                        {res.start_time}
-                                    </p>
-                                    <p>
-                                        <strong>Heure de fin:</strong>{" "}
-                                        {res.end_time}
-                                    </p>
+                        .map((res: any) => (
+                            <div
+                                key={res.id}
+                                className="w-full max-w-3xl bg-gray-1 p-6 rounded-xl shadow flex justify-between items-center gap-5  text-black"
+                            >
+                                <p>
+                                    <span className="text-pink-5 font-semibold">
+                                        Étudiant:
+                                    </span>{" "}
+                                    {res.student.surname} {res.student.name}
+                                </p>
+                                <p>
+                                    <span className="text-pink-5 font-semibold">
+                                        Description:
+                                    </span>{" "}
+                                    {res.description}
+                                </p>
+                                <p>
+                                    <span className="text-pink-5 font-semibold">
+                                        Heure de début:
+                                    </span>{" "}
+                                    {res.start_time}
+                                </p>
+                                <p>
+                                    <span className="text-pink-5 font-semibold">
+                                        Heure de fin:
+                                    </span>{" "}
+                                    {res.end_time}
+                                </p>
+                                <div className="flex gap-2">
                                     <button
                                         onClick={() => acceptRecervation(res)}
-                                        className="bg-green-500 text-white p-2 rounded"
+                                        className="bg-green-500 hover:bg-green-600 transition text-white font-semibold px-4 py-2 rounded-lg shadow"
                                     >
                                         Accepter
                                     </button>
                                     <button
                                         onClick={() => cancelReservation(res)}
-                                        className="bg-red-500 text-white p-2 rounded"
+                                        className="bg-red-500 hover:bg-red-600 transition text-white font-semibold px-4 py-2 rounded-lg shadow"
                                     >
                                         Annuler Réservation
                                     </button>
                                 </div>
-                            );
-                        })}
-                    <p className="font-semibold text-xl">
-                        Demandes pour devenir administrateur ou membre d'une
-                        association
-                    </p>
+                            </div>
+                        ))}
+
+                    <div className="bg-white text-black p-4 rounded-lg w-full text-center mt-6">
+                        <p className="text-2xl font-semibold">
+                            Demandes pour devenir administrateur ou membre d'une
+                            association
+                        </p>
+                    </div>
+
                     {requests
                         .filter(
                             (request: any) =>
                                 request.status !== "ACCEPTED" &&
                                 request.status !== "REJECTED"
                         )
-                        .map((request: any) => {
-                            return (
-                                <div
-                                    key={request.id}
-                                    className="flex m-2 gap-3 p-3 bg-gray-800 rounded-lg"
-                                >
-                                    
-                                    <p>
-                                        <strong>Étudiant:</strong>{" "}
-                                        {request.student?.surname}{" "}
-                                        {request.student?.name}
-                                    </p>
-
-                                    <p>
-                                        <strong>Rôle demandé:</strong>{" "}
-                                        {request.status_requested}
-                                    </p>
+                        .map((request: any) => (
+                            <div
+                                key={request.id}
+                                className="w-full max-w-3xl bg-gray-1 p-5 rounded-xl shadow flex flex-wrap justify-between items-center gap-4 text-black"
+                            >
+                                <p>
+                                    <span className="text-pink-5 font-semibold">
+                                        Étudiant:
+                                    </span>{" "}
+                                    {request.student?.surname}{" "}
+                                    {request.student?.name}
+                                </p>
+                                <p>
+                                    <span className="text-pink-5 font-semibold">
+                                        Rôle demandé:
+                                    </span>{" "}
+                                    {request.status_requested}
+                                </p>
+                                <div className="flex gap-2">
                                     <button
                                         onClick={() =>
                                             acceptAdminRequest(request)
                                         }
-                                        className="bg-green-500 text-white p-2 rounded"
+                                        className="bg-green-500 hover:bg-green-600 transition text-white font-semibold px-4 py-2 rounded-lg shadow"
                                     >
                                         Accepter
                                     </button>
@@ -365,13 +384,13 @@ const Administrator = () => {
                                         onClick={() =>
                                             rejectAdminRequest(request)
                                         }
-                                        className="bg-red-500 text-white p-2 rounded"
+                                        className="bg-red-500 hover:bg-red-600 transition text-white font-semibold px-4 py-2 rounded-lg shadow"
                                     >
                                         Rejeter
                                     </button>
                                 </div>
-                            );
-                        })}
+                            </div>
+                        ))}
                 </div>
             </>
         );

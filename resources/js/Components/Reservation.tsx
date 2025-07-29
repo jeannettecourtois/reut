@@ -83,7 +83,7 @@ const Reservation = () => {
     return (
         <>
             <section className="flex flex-column p-5 justify-center items-center">
-                <h1 className="text-white p-5 text-3xl">Mes Réservation</h1>
+                <h1 className="text-black p-5 text-3xl">Mes Réservation</h1>
                 <div className="flex flex-column items-center justify-center gap-2 p-5">
                     {reservation.length === 0 ? (
                         <p className="text-white">
@@ -96,7 +96,7 @@ const Reservation = () => {
                                     className="w-full max-w-lg mt-4 flex justify-center"
                                     key={index}
                                 >
-                                    <details className="bg-pink-2 p-4 w-full text-black rounded-lg">
+                                    <details className="bg-pink-2 p-4 w-full text-white rounded-lg">
                                         <summary>
                                             Reservation {index + 1}
                                         </summary>
