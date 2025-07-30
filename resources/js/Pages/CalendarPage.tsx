@@ -190,7 +190,7 @@ const CalendarPage = () => {
             <div className="p-20 flex flex-column gap-4">
                 <Role></Role>
                 <Calendar
-                    className="text-white"
+                    className="text-black"
                     localizer={localizer}
                     events={events} //We can see all the events here
                     onSelectEvent={handleEventClick}
