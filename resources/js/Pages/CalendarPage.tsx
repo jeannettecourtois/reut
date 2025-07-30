@@ -150,68 +150,81 @@ const CalendarPage = () => {
         axios
             .get("http://127.0.0.1:8000/api/rooms")
             .then((response) => {
-                if (auth.status === 'NON_MEMBER'){
-                const data = response.data.filter(
-                    (room: any) => room.is_available && (room.type === "art" || room.type === "music" || room.type === "danse")
-                ); // Filter rooms that are available
-                //console.log
-                console.log("API response:", data);
-                const now = new Date();
+                if (auth.status === "NON_MEMBER") {
+                    const data = response.data.filter(
+                        (room: any) =>
+                            room.is_available &&
+                            (room.type === "art" ||
+                                room.type === "music" ||
+                                room.type === "danse")
+                    ); // Filter rooms that are available
+                    //console.log
+                    console.log("API response:", data);
+                    const now = new Date();
 
-                // Transform each room entry into a calendar event
-                const formattedEvents = data.map((room: any, index: number) => {
-                    // Simulate date using index to avoid same-day collisions
-                    const theDay = getNextDayforDay(room.available_day);
-                    const dayString = theDay.toISOString().split("T")[0]; // "2025-07-16"
-                    const start = new Date(
-                        `${dayString}T${room.available_from}`
+                    // Transform each room entry into a calendar event
+                    const formattedEvents = data.map(
+                        (room: any, index: number) => {
+                            // Simulate date using index to avoid same-day collisions
+                            const theDay = getNextDayforDay(room.available_day);
+                            const dayString = theDay
+                                .toISOString()
+                                .split("T")[0]; // "2025-07-16"
+                            const start = new Date(
+                                `${dayString}T${room.available_from}`
+                            );
+                            const end = new Date(
+                                `${dayString}T${room.available_to}`
+                            );
+
+                            end.setHours(end.getHours()); // Adjust end time to match the start time's hour
+
+                            return {
+                                title: `${room.type} Room - ${room.name} - ${room.description}`,
+                                start,
+                                end,
+                                room_id: room.id,
+                            };
+                        }
                     );
-                    const end = new Date(`${dayString}T${room.available_to}`);
 
-                    end.setHours(end.getHours()); // Adjust end time to match the start time's hour
+                    setEvents(formattedEvents);
+                } else {
+                    const data = response.data.filter(
+                        (room: any) => room.is_available
+                    ); // Filter rooms that are available
+                    //console.log
+                    console.log("API response:", data);
+                    const now = new Date();
 
-                    return {
-                        title: `${room.type} Room - ${room.name} - ${room.description}`,
-                        start,
-                        end,
-                        room_id: room.id,
-                    };
-                    
-                });
+                    // Transform each room entry into a calendar event
+                    const formattedEvents = data.map(
+                        (room: any, index: number) => {
+                            // Simulate date using index to avoid same-day collisions
+                            const theDay = getNextDayforDay(room.available_day);
+                            const dayString = theDay
+                                .toISOString()
+                                .split("T")[0]; // "2025-07-16"
+                            const start = new Date(
+                                `${dayString}T${room.available_from}`
+                            );
+                            const end = new Date(
+                                `${dayString}T${room.available_to}`
+                            );
 
-                setEvents(formattedEvents);
-            } else {
-                const data = response.data.filter(
-                    (room: any) => room.is_available 
-                ); // Filter rooms that are available
-                //console.log
-                console.log("API response:", data);
-                const now = new Date();
+                            end.setHours(end.getHours()); // Adjust end time to match the start time's hour
 
-                // Transform each room entry into a calendar event
-                const formattedEvents = data.map((room: any, index: number) => {
-                    // Simulate date using index to avoid same-day collisions
-                    const theDay = getNextDayforDay(room.available_day);
-                    const dayString = theDay.toISOString().split("T")[0]; // "2025-07-16"
-                    const start = new Date(
-                        `${dayString}T${room.available_from}`
+                            return {
+                                title: `${room.type} Room - ${room.name} - ${room.description}`,
+                                start,
+                                end,
+                                room_id: room.id,
+                            };
+                        }
                     );
-                    const end = new Date(`${dayString}T${room.available_to}`);
 
-                    end.setHours(end.getHours()); // Adjust end time to match the start time's hour
-
-                    return {
-                        title: `${room.type} Room - ${room.name} - ${room.description}`,
-                        start,
-                        end,
-                        room_id: room.id,
-                    };
-                    
-                });
-
-                setEvents(formattedEvents);
-
-            }
+                    setEvents(formattedEvents);
+                }
             })
             .catch((error) => {
                 console.error("API error:", error);
@@ -233,7 +246,20 @@ const CalendarPage = () => {
                     endAccessor="end"
                     style={{ height: 500, backgroundColor: "white" }}
                     eventPropGetter={(event) => {
-                        const backgroundColor = (event.title.split(" ")[0] === "music" || event.title.split(" ")[0] === "danse" || event.title.split(" ")[0] === "art") ? "violet" : ((event.title.split(" ")[0]) === "MDE" ? "lightblue" : (event.title.split(" ")[0] === "PAE" ? "brown" : (event.title.split(" ")[0] === "PVDC" ? "orange" : (event.title.split(" ")[0] === "PSEC" ? "green" : "gray"))));
+                        const backgroundColor =
+                            event.title.split(" ")[0] === "music" ||
+                            event.title.split(" ")[0] === "danse" ||
+                            event.title.split(" ")[0] === "art"
+                                ? "violet"
+                                : event.title.split(" ")[0] === "MDE"
+                                ? "lightblue"
+                                : event.title.split(" ")[0] === "PAE"
+                                ? "brown"
+                                : event.title.split(" ")[0] === "PVDC"
+                                ? "orange"
+                                : event.title.split(" ")[0] === "PSEC"
+                                ? "green"
+                                : "gray";
                         return {
                             style: {
                                 backgroundColor,
@@ -241,7 +267,6 @@ const CalendarPage = () => {
                                 borderRadius: "5px",
                                 padding: "5px",
                                 border: "none",
-                                margin: "10px",
                             },
                         };
                     }}
