@@ -167,6 +167,13 @@ npm run dev
 
 - Link to your database: http://localhost/phpmyadmin
 
+- If you have an "Unknown error 1877" from storage engine InnoDB, follow the bellow steps: 
+Step 1. Go to Xampp control Panel and click on 'Config' available next to Mysql.
+Step 2. Click on 'my.ini'
+Step 3. Search for 'innodb_buffer_pool_size' and increase size from 16M to 256M
+Step 4. Search for 'innodb_log_file_size' and increase size from 5M to 128M
+Step 5. Restart Xampp
+
 
 ## 🔑 OAuth Setup
 
