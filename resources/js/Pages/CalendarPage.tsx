@@ -66,6 +66,7 @@ const CalendarPage = () => {
     }
     type AuthUser = {
         id?: string;
+        status?: string; // Assuming status is a string, adjust as necessary
     };
     const { auth } = usePage().props as unknown as { auth: AuthUser };
     //console.log(auth);
@@ -149,8 +150,9 @@ const CalendarPage = () => {
         axios
             .get("http://127.0.0.1:8000/api/rooms")
             .then((response) => {
+                if (auth.status === 'NON_MEMBER'){
                 const data = response.data.filter(
-                    (room: any) => room.is_available
+                    (room: any) => room.is_available && (room.type === "art" || room.type === "music" || room.type === "danse")
                 ); // Filter rooms that are available
                 //console.log
                 console.log("API response:", data);
@@ -166,7 +168,7 @@ const CalendarPage = () => {
                     );
                     const end = new Date(`${dayString}T${room.available_to}`);
 
-                    end.setHours(end.getHours() + 1); // Fake 1-hour event
+                    end.setHours(end.getHours()); // Adjust end time to match the start time's hour
 
                     return {
                         title: `${room.type} Room - ${room.name} - ${room.description}`,
@@ -174,9 +176,42 @@ const CalendarPage = () => {
                         end,
                         room_id: room.id,
                     };
+                    
                 });
 
                 setEvents(formattedEvents);
+            } else {
+                const data = response.data.filter(
+                    (room: any) => room.is_available 
+                ); // Filter rooms that are available
+                //console.log
+                console.log("API response:", data);
+                const now = new Date();
+
+                // Transform each room entry into a calendar event
+                const formattedEvents = data.map((room: any, index: number) => {
+                    // Simulate date using index to avoid same-day collisions
+                    const theDay = getNextDayforDay(room.available_day);
+                    const dayString = theDay.toISOString().split("T")[0]; // "2025-07-16"
+                    const start = new Date(
+                        `${dayString}T${room.available_from}`
+                    );
+                    const end = new Date(`${dayString}T${room.available_to}`);
+
+                    end.setHours(end.getHours()); // Adjust end time to match the start time's hour
+
+                    return {
+                        title: `${room.type} Room - ${room.name} - ${room.description}`,
+                        start,
+                        end,
+                        room_id: room.id,
+                    };
+                    
+                });
+
+                setEvents(formattedEvents);
+
+            }
             })
             .catch((error) => {
                 console.error("API error:", error);
@@ -196,7 +231,20 @@ const CalendarPage = () => {
                     onSelectEvent={handleEventClick}
                     startAccessor="start"
                     endAccessor="end"
-                    style={{ height: 500 }}
+                    style={{ height: 500, backgroundColor: "white" }}
+                    eventPropGetter={(event) => {
+                        const backgroundColor = (event.title.split(" ")[0] === "music" || event.title.split(" ")[0] === "danse" || event.title.split(" ")[0] === "art") ? "violet" : ((event.title.split(" ")[0]) === "MDE" ? "lightblue" : (event.title.split(" ")[0] === "PAE" ? "brown" : (event.title.split(" ")[0] === "PVDC" ? "orange" : (event.title.split(" ")[0] === "PSEC" ? "green" : "gray"))));
+                        return {
+                            style: {
+                                backgroundColor,
+                                color: "black",
+                                borderRadius: "5px",
+                                padding: "5px",
+                                border: "none",
+                                margin: "10px",
+                            },
+                        };
+                    }}
                 />
             </div>
             <Footer />

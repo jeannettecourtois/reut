@@ -397,20 +397,22 @@ const Administrator = () => {
     } else {
         return (
             <div className="flex justify-center items-center min-h-screen">
-                <div className="flex flex-col justify-center items-center bg-pink-1 m-5 p-3 rounded-lg max-w-xl w-full">
-                    <h1 className="text-2xl text-white font-bold">
+                <div className="flex flex-col gap-2 justify-center items-center bg-gray-1 m-5 p-3 rounded-lg max-w-xl w-full">
+                    <div className="text-center">
+                    <h1 className="text-2xl text-pink-5 font-bold">
                         Devenir administrateur ou membre d'une asssociation?
                     </h1>
-                    <div className="flex flex-column gap-2 p-3">
+                    </div>
+                    <div className="flex flex-column gap-4 p-3">
                         <div>
-                            <p className="text-white">
+                            <p className="text-black font-semibold">
                                 Pour devenir administrateur, vous devez être
                                 membre du BDE, PAE ou Président.
                             </p>
                         </div>
-                        <form>
+                        <form className="flex flex-column gap-4">
                             <div className="input flex flex-column gap-2">
-                                <label className="text-white">
+                                <label className="text-black">
                                     Entrez votre nom:
                                 </label>
                                 <input
@@ -420,7 +422,7 @@ const Administrator = () => {
                                 />
                             </div>
                             <div className="input flex flex-column gap-2">
-                                <label className="text-white">
+                                <label className="text-black">
                                     Entrez votre prénom:
                                 </label>
                                 <input
@@ -430,7 +432,7 @@ const Administrator = () => {
                                 />
                             </div>
                             <div className="input flex flex-column gap-2">
-                                <label className="text-white">
+                                <label className="text-black">
                                     Entrez votre email:
                                 </label>
                                 <input
@@ -440,7 +442,7 @@ const Administrator = () => {
                                 />
                             </div>
                             <div className="input flex flex-column gap-2">
-                                <label className="text-white">
+                                <label className="text-black">
                                     Entrez votre rôle:
                                 </label>
                                 <select
@@ -461,7 +463,7 @@ const Administrator = () => {
                                 </select>
                             </div>
                             <div className="input flex flex-column gap-2">
-                                <label className="text-white">
+                                <label className="text-black">
                                     Entrez votre association:
                                 </label>
                                 <select
@@ -489,7 +491,7 @@ const Administrator = () => {
                             onClick={() => {
                                 submitRequest();
                             }}
-                            className="text-white p-2  m-2 rounded-full bg-pink-2"
+                            className="text-white p-2  m-2 rounded-full bg-pink-5 hover:bg-pink-1 transition duration-500"
                         >
                             Faire demande
                         </button>
