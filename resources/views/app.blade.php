@@ -8,7 +8,7 @@
     @vite('resources/js/app.tsx')
     @inertiaHead
   </head>
-  <body class="bg-white">
+  <body class="bg-white dark:bg-black">
     @inertia
   </body>
 </html>
