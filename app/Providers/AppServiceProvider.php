@@ -28,6 +28,7 @@ class AppServiceProvider extends ServiceProvider
                     'email' => $user->email,
                     'id' => $user->id,
                     'status'=> $user->status,
+                    'dark_theme'=>$user->dark_theme,
                 ] : null;
             },
         ]);

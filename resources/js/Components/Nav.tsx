@@ -11,9 +11,10 @@ const NavLinks = () => {
     type AuthUser = {
         name?: string;
         surname?: string;
-        theme?: Number;
+        dark_theme?: Number;
     };
     const { auth } = usePage().props as unknown as { auth: AuthUser };
+    //console.log(auth);
     const initials = `${auth?.surname?.[0] ?? ""}${auth?.name?.[0] ?? ""}`;
     const [dropDownOpen, setDropDownEvent] = useState(false);
     const [language, setLanguage] = useState("fr");
@@ -57,7 +58,7 @@ const NavLinks = () => {
 
                         {/* Theme */}
                         <div className="flex items-center gap-2">
-                            <Theme userTheme="auth.dark_theme"></Theme>
+                            <Theme userTheme={auth.dark_theme ?? 0}></Theme>
                         </div>
 
                         {/* Room reservation */}

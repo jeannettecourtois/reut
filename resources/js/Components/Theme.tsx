@@ -1,17 +1,36 @@
 import { useState } from "react";
 import { Moon, Sun } from "lucide-react";
+import { usePage } from "@inertiajs/react";
+import axios from "axios";
+import { useEffect } from "react";
 
 interface Props{
-    userTheme : string;
+    userTheme : Number;
 }
 
-const Theme = ({userTheme = "light"}:Props)=>{
-    const [theme, setTheme] = useState("light");
+const Theme = ({userTheme = 0}:Props)=>{
+
+    type AuthUser = {
+        id: string,
+        dark_theme?: Number;
+    };
+    const { auth } = usePage().props as unknown as { auth: AuthUser };
+    const [theme, setTheme] = useState(userTheme === 0 ? "light" : "dark");
     const toggleTheme = () => {
-        const newTheme = theme === "light" ? "dark" : "light"
+        const newTheme = theme === "light" ? "dark" : "light";
+        axios.patch(`http://127.0.0.1:8000/api/students/${auth.id}/dark_theme`, {
+            dark_theme: newTheme === "dark" ? 1 : 0
+        }).then(() =>{
+
+        }).catch((error)=>{
+            console.log("Error: " + error);
+        })
         setTheme(newTheme)
         document.documentElement.classList.toggle("dark" , newTheme === "dark");
     };
+    useEffect(()=>{
+        document.documentElement.classList.toggle("dark", theme === "dark");
+    }, [theme])
     return(
         <>
         {/* <div className="h-full flex items-center justify-center flex-col gap-4 transition-all ease-in-out">

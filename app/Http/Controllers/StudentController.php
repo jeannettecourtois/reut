@@ -54,12 +54,13 @@ class StudentController extends Controller
      * @param Request $request
      * @return \Illuminate\Http\Response
      */
-    public function updateDarkThemePreference(Request $request)
+    public function updateDarkThemePreference(Request $request, $id)
     {
-        $jsonData = $request->json()->all();
-        $darkTheme = $jsonData['darkTheme'];
+        // $jsonData = $request->json()->all();
+        $darkTheme = $request->input('dark_theme');
 
-        $user = Student::find(Auth::user()->id);
+        //$user = Student::find(Auth::user()->id);
+        $user = Student::findOrFail($id);
         $user->dark_theme = $darkTheme;
         $user->save();
 

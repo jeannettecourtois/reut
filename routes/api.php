@@ -9,6 +9,7 @@ use App\Http\Controllers\AdminRequestController;
 
 Route::post('/students', [StudentController::class, 'store']);
 Route::get('/students', [StudentController::class, 'index']);
+Route::patch('/students/{id}/dark_theme', [StudentController::class, 'updateDarkThemePreference']);
 Route::get('/test', function () {
     return response()->json(['ok' => true]);
 });
