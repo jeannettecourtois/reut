@@ -3,6 +3,7 @@ import "bootstrap-icons/font/bootstrap-icons.css";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import { usePage } from "@inertiajs/react";
+import Theme from "./Theme";
 // Remove the flag-icon-css import from here. Import it in your main entry file instead.
 
 
@@ -10,6 +11,7 @@ const NavLinks = () => {
     type AuthUser = {
         name?: string;
         surname?: string;
+        theme?: Number;
     };
     const { auth } = usePage().props as unknown as { auth: AuthUser };
     const initials = `${auth?.surname?.[0] ?? ""}${auth?.name?.[0] ?? ""}`;
@@ -55,8 +57,7 @@ const NavLinks = () => {
 
                         {/* Theme */}
                         <div className="flex items-center gap-2">
-                            <i className="bi bi-sun text-lg"></i>
-                            <span>Changer de thème</span>
+                            <Theme userTheme="auth.dark_theme"></Theme>
                         </div>
 
                         {/* Room reservation */}
