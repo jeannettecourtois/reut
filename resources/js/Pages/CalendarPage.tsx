@@ -67,6 +67,7 @@ const CalendarPage = () => {
     type AuthUser = {
         id?: string;
         status?: string; // Assuming status is a string, adjust as necessary
+        dark_theme?: Number;
     };
     const { auth } = usePage().props as unknown as { auth: AuthUser };
     //console.log(auth);
@@ -230,12 +231,13 @@ const CalendarPage = () => {
                 console.error("API error:", error);
             });
     }, []);
+    const TheBackgroundColor = auth.dark_theme === 0 ? "white" : "black";
 
     return (
         <>
             <Header />
 
-            <div className="p-20 flex flex-column gap-4">
+            <div className="p-20 flex flex-column gap-4 dark:bg-black-2">
                 <Role></Role>
                 <Calendar
                     className="text-black"

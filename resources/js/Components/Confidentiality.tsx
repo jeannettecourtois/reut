@@ -2,8 +2,8 @@ const Confidentiality = () => {
     return (
         <>
             <main className="p-4">
-                <section className="bg-gray-1 text-black flex flex-col gap-3 p-4 rounded-md">
-                    <h1 className="font-bold text-2xl">POLITIQUE DE CONFIDENTIALITÉ</h1>
+                <section className="bg-pink-4 dark:bg-gray-2 dark:text-white flex flex-col gap-3 p-4 rounded-md">
+                    <h1 className="font-bold text-2xl dark:text-white">POLITIQUE DE CONFIDENTIALITÉ</h1>
                     <p>Date de dernière mise à jour : 22/07/2025</p>
                     <p>
                         Le texte ci-dessous a pour but de décrire la politique

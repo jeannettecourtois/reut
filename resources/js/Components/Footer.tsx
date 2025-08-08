@@ -3,8 +3,8 @@ import "bootstrap-icons/font/bootstrap-icons.css";
 
 const Footer = () => {
   return (
-    <footer className="dark:bg-gray-2 dark:text-white bg-white text-black border-t border-gray-1">
-      <div className="m-auto max-w-6xl py-5 flex flex-col gap-5">
+    <footer className="dark:bg-gray-2 border-t border-gray-1 dark:border-black-2">
+      <div className="m-auto max-w-6xl py-5 flex flex-col gap-5 dark:bg-gray-2 dark:text-white">
         <hr className="border-gray-1 dark:border-gray-1 mb-3" />
 
         <div className="flex flex-wrap justify-around items-start">
@@ -14,19 +14,19 @@ const Footer = () => {
               <a href="https://assos.utc.fr/assos/bde" target="_blank" rel="noopener noreferrer" className="text-xl font-bold text-pink-5">Le BDE</a>
             </h3>
             <div className="flex flex-col gap-2">
-              <a href="mailto:bde@assos.utc.fr" className="flex items-center gap-2 hover:text-purple-400 hover:underline">
+              <a href="mailto:bde@assos.utc.fr" className="flex items-center gap-2 hover:text-pink-3 hover:underline">
                 <i className="bi bi-envelope" />
                 <span>bde@assos.utc.fr</span>
               </a>
-              <a href="https://www.facebook.com/roger.delacom.5" className="flex items-center gap-2 hover:text-purple-400 hover:underline">
+              <a href="https://www.facebook.com/roger.delacom.5" className="flex items-center gap-2 hover:text-pink-3 hover:underline">
                 <i className="bi bi-facebook" />
                 <span>Roger Delacom</span>
               </a>
-              <a href="https://www.instagram.com/bde_utc/" className="flex items-center gap-2 hover:text-purple-400 hover:underline">
+              <a href="https://www.instagram.com/bde_utc/" className="flex items-center gap-2 hover:text-pink-3 hover:underline">
                 <i className="bi bi-instagram" />
                 <span>bde_utc</span>
               </a>
-              <a href="https://maps.app.goo.gl/Y9sov9nAjvyhSEd79" className="flex items-center gap-2 hover:text-purple-400 hover:underline">
+              <a href="https://maps.app.goo.gl/Y9sov9nAjvyhSEd79" className="flex items-center gap-2 hover:text-pink-3 hover:underline">
                 <i className="bi bi-geo-alt" />
                 <span>Salle BF E101</span>
               </a>
@@ -39,15 +39,15 @@ const Footer = () => {
               <a href="https://assos.utc.fr/simde/" target="_blank" rel="noopener noreferrer" className="text-xl font-bold text-pink-5">Le SiMDE</a>
             </h3>
             <div className="flex flex-col gap-2">
-              <a href="mailto:simde@assos.utc.fr" className="flex items-center gap-2 hover:text-purple-400 hover:underline">
+              <a href="mailto:simde@assos.utc.fr" className="flex items-center gap-2 hover:text-pink-3 hover:underline">
                 <i className="bi bi-envelope" />
                 <span>simde@assos.utc.fr</span>
               </a>
-              <a href="https://www.facebook.com/SiMDE.BDE.UTC" className="flex items-center gap-2 hover:text-purple-400 hover:underline">
+              <a href="https://www.facebook.com/SiMDE.BDE.UTC" className="flex items-center gap-2 hover:text-pink-3 hover:underline">
                 <i className="bi bi-facebook" />
                 <span>Jessy Mde</span>
               </a>
-              <a href="https://www.instagram.com/simde_utc/" className="flex items-center gap-2 hover:text-purple-400 hover:underline">
+              <a href="https://www.instagram.com/simde_utc/" className="flex items-center gap-2 hover:text-pink-3 hover:underline">
                 <i className="bi bi-instagram" />
                 <span>simde_utc</span>
               </a>
@@ -58,15 +58,15 @@ const Footer = () => {
           <div className="flex flex-col items-center justify-start gap-4">
             <h3 className="text-xl font-bold text-pink-5">RéUT</h3>
             <div className="flex flex-col gap-2">
-              <a href="/sitemap" className="flex items-center gap-2 hover:text-purple-400 hover:underline">
+              <a href="/sitemap" className="flex items-center gap-2 hover:text-pink-3 hover:underline">
                 <i className="bi bi-diagram-3" />
                 <span>Sitemap</span>
               </a>
-              <a href="/legal-notice" className="flex items-center gap-2 hover:text-purple-400 hover:underline">
+              <a href="/legal-notice" className="flex items-center gap-2 hover:text-pink-3 hover:underline">
                 <i className="bi bi-list-check" />
                 <span>Mentions Légales</span>
               </a>
-              <a href="/privacy-policies" className="flex items-center gap-2 hover:text-purple-400 hover:underline">
+              <a href="/privacy-policies" className="flex items-center gap-2 hover:text-pink-3 hover:underline">
                 <i className="bi bi-shield-check" />
                 <span>Politiques de confidentialité</span>
               </a>

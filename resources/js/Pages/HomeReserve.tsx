@@ -3,7 +3,7 @@ import Header from '../Components/Header';
 import MainReserve from '../Components/MainReserve';
 function HomeReserve(){
   return(
-    <div>
+    <div className='dark:bg-black-2'>
     {/* <Header></Header> */}
     <Header></Header>
     <MainReserve></MainReserve>

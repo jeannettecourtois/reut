@@ -19,7 +19,7 @@ const Role = () => {
   const { auth } = usePage().props as unknown as { auth: AuthUser };
 
   return (
-    <div>
+    <div className=''>
       <p className="text-black">
         Statut: {statusLabels[auth.status ?? "NON_MEMBER"] || "Indéfini" }
       </p>

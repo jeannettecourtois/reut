@@ -4,7 +4,7 @@ const MainReserve = () => {
     return (
         <>
             <main className="p-5 flex flex-col gap-4">
-                <section className="bg-gray-1 flex justify-between gap-8 p-3 rounded-md ">
+                <section className="bg-gray-1 dark:bg-gray-2 flex justify-between gap-8 p-3 rounded-md dark:text-white">
                     <img
                         src="/reut.svg"
                         alt="Logo RéUT"
@@ -43,7 +43,7 @@ const MainReserve = () => {
                         </div>
                     </div>
                 </section>
-                <section className="bg-gray-1 p-5 rounded-md flex flex-col gap-4">
+                <section className="bg-gray-1 dark:bg-gray-2 p-5 rounded-md flex flex-col gap-4 dark:text-white">
                     <h2 className="font-semibold">Le mot des auteurs</h2>
                     <div className="flex flex-col gap-1">
                         <p>RéUT est une application proposée par le SiMDE.</p>
