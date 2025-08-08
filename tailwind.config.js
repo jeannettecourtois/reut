@@ -36,7 +36,8 @@ export default {
                     2: "#24272D",
                 },
                 gray : {
-                    1: "#D7DBE0"
+                    1: "#D7DBE0",
+                    2: "#3D444F",
                 },
             },
         },

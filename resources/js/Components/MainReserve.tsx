@@ -4,7 +4,7 @@ const MainReserve = () => {
     return (
         <>
             <main className="p-5 flex flex-col gap-4">
-                <section className="bg-gray-1 flex justify-between gap-8 p-3 rounded-md">
+                <section className="bg-gray-1 flex justify-between gap-8 p-3 rounded-md ">
                     <img
                         src="/reut.svg"
                         alt="Logo RéUT"

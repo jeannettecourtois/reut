@@ -2,5 +2,16 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base{
+    :root{
+        
+    }
 
 
+@media (prefers-color-scheme: dark) {
+    :root{
+
+    }
+}
+
+}

@@ -3,7 +3,7 @@ import "bootstrap-icons/font/bootstrap-icons.css";
 
 const Footer = () => {
   return (
-    <footer className="bg-white  text-black  border-t border-gray-1 ">
+    <footer className="dark:bg-gray-2 dark:text-white bg-white text-black border-t border-gray-1">
       <div className="m-auto max-w-6xl py-5 flex flex-col gap-5">
         <hr className="border-gray-1 dark:border-gray-1 mb-3" />
 
